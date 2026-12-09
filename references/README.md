@@ -13,7 +13,7 @@
 5. reference\_5   
    1. Like: Similar to reference\_3, I like how scrolling could be naturally incorporated to bring the user through sections of copy one at a time without having to display all the copy at once on the site  
 6. reference\_6  
-   1. Like: The way we showcase Clause’s ventures (projects) is simple: a visual, the name, what domain it’s in, and a short description.  
+   1. Like: The way we showcase Clause’s ventures (projects) is simple: a visual, the name, what domain it’s in, a short description, and the venture's current status.  
    2. Dislike: Image is quite large, we again don’t want images to be the focal point of the site as a user scrolls  
 7. reference\_7  
    1. Like: Incorporation of simple illustrations or visualizations of our design process. Illustrations are minimalistic, use thin strokes, and 1-2 accent colours as needed.  
