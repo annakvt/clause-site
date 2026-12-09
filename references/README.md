@@ -1,3 +1,5 @@
+# Website references
+
 1. reference\_1  
 - Like: Use of whitespace, minimal font variation, navigation bar for the page that stays accessible to the user as they scroll  
 - Dislike: Focal point on the image (as a venture studio, we don’t have many photos to use on the site/don’t want editorial-style photography to be what the site depends on; we prefer using illustrated process diagrams)  
@@ -18,3 +20,10 @@
 7. reference\_7  
    1. Like: Incorporation of simple illustrations or visualizations of our design process. Illustrations are minimalistic, use thin strokes, and 1-2 accent colours as needed.  
    2. Dislike: Lots of variance in colours used throughout the cards
+
+# Illustration references
+1. reference\_illustration\_1
+    - Like: Thin lines, minimal use of accent colours, simple shapes used to build unique illustrations
+    - Dislike: Abstract, illustrations should be relevant to the copy. Illustrations should help users contextualize, grasp, or visualize a Clause process (e.g. how we ideate, build, or operate as a company)
+2. reference\_illustration\_2
+    - Like: Illustrations are incorporated into/have an interactive element (in this example, as users move from step to step, accent colours are used to slightly change the illustration and indicate to the user which step is "active"). Illustrations do not incorporate text, or if they do, text is minimal. Illustrations are used to help elucidate copy, they should not incorporate even more textual labels.
