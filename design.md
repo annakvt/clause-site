@@ -1,6 +1,6 @@
 # Clause website: design specification
 
-Status: v1.0, approved 2026-12-09
+Status: v1.1, 2026-12-09 (illustration system finalised from `references/reference_illustration_1` and `_2`)
 Audience: Claude Code and whoever maintains the site after it.
 Stack: Next.js (App Router, TypeScript) with Tailwind CSS. Every decision here is expressed as a CSS custom property first, so it carries over unchanged if the site moves to Webflow.
 
@@ -59,7 +59,7 @@ Components use only these role tokens. Each role has a light value (default) and
 
 The palette has no saturated colour, so warmth is the accent: warm Sandstone against cool grey. The adopted setup is **A + D**.
 
-**A: Signal colour.** `--color-accent` marks state only: the active motif in an illustration, the active process step, the status dot on venture cards and the active marker in the side index. It is never used for text, buttons or large fills.
+**A: Signal colour.** `--color-accent` marks state only: the active element in an illustration, the active process step, the status dot on venture cards and the active marker in the side index. It is never used for text, buttons or large fills.
 - `sandstone-700` is only 2.77:1 on the light background, which is below the 3:1 that meaningful graphics need. So on light backgrounds the accent is `sandstone-800` (4.52:1 on emperador-100, 4.50:1 on sandstone-200), and on dark backgrounds it is `sandstone-700` (5.89:1).
 
 **D: Warm surface.** The light surface role is `sandstone-200`. Venture cards, image frames and surface bands read warm against the grey page.
@@ -203,16 +203,53 @@ Images are never the focal point of a section. The largest image on any page is 
 
 ### 5.2 Illustration system
 
-The final motifs will be refined once the lofi sketch references are added to `references/`. The rules stay fixed:
+The references are `references/reference_illustration_1.jpg` and `reference_illustration_2.png` (the steps-v2 concept). From the first, take its construction: thin lines, simple shapes, hollow and filled points, open arrowheads. Don't copy its abstraction. The second sets the process glyphs and how they change state.
 
-- **Stroke:** a single weight, 1.25px at the SVG's design size (`vector-effect: non-scaling-stroke`), round caps and joins, in `currentColor` (`--color-text`).
-- **Fills:** none, except dots of 4–6px diameter.
-- **Accent:** at most one motif per illustration in `--color-accent`, drawn at 2.5px stroke. It marks what's active or what matters.
-- **Vocabulary:** geometric only, from dots, lines, grids, nested squares, arrows and branching paths. The vocabulary expresses Clause's subject: structure, traceability, flow. No people, objects, devices, icons or hand-drawn wobble.
-- **Size:** drawn on a 96×96 viewBox for step glyphs, and a 480×400 viewBox for the hero.
-- **Process motifs** (from the steps-v2 concept): Research & Validate = scattered dots. Design = the dots snap to a grid. Refinement = nested squares. Launch = nested squares with a rising arrow. Grow = branching paths from one node.
-- **Hero motif:** a combination of the five process motifs, showing scattered points resolving into an ordered structure.
-- **Venture fallback:** if a venture has no logo, use its initial in Urbanist 500 inside a 1px square. Don't draw a new illustration.
+**Purpose rule.** Every illustration shows a specific Clause process or idea from the copy next to it: how Clause researches, builds, launches or grows a venture, or how it works with partners. Before drawing one, write a single sentence naming what it shows (for example: "Experts and researchers feed into one structure that produces a clear outcome"). Put that sentence in a comment at the top of the SVG. If it can't be written, don't draw the illustration. Never use decorative or purely abstract shapes.
+
+**No text in illustrations.** SVGs contain no words, numbers or labels. The copy beside the illustration does the explaining, and step names are HTML below the glyphs, not part of the drawing.
+
+**Construction**
+- **Stroke:** one weight, 1.25px (`vector-effect: non-scaling-stroke`), round caps and joins, `currentColor`.
+- **Colour:** everything is drawn in `currentColor` (`--color-text`). At most **one** element per illustration takes `--color-accent`. That's the element that changes when a state is active.
+- **No fills** except points (below). No shading, gradients, textures, perspective or hand-drawn wobble.
+- **Sizes:** step glyphs use a 96×96 viewBox with 8px clear space on each edge. The hero uses a 480×400 viewBox.
+
+**Vocabulary.** Each shape has one meaning, used the same way everywhere:
+
+| Element | Drawn as | Means |
+|---|---|---|
+| Hollow point | Circle, r = 4, stroke only | A starting point or input: a partner, an expert, a question |
+| Filled point | Circle, r = 2.5 (a small detail) or r = 6 (an outcome), filled | A resolved element: a finding, a decision, an outcome |
+| Line or path | Straight line, or a single smooth curve (cubic Bézier, no kinks) | A connection or flow between points |
+| Arrow | A path ending in an open chevron: two 6px strokes at ±35°, no filled head | Direction: something moves forward or is released |
+| Grid | Points on an even 24px pitch | Ordered logic, structure decided before the interface |
+| Nested squares | Concentric squares, 12px apart | A system being refined, layer by layer |
+| Ellipse or orbit | Closed ellipse, stroke only | An iterative cycle: sprints, reviews, feedback |
+| Fan or branch | Several curves from one point | One source reaching many outcomes, or growth |
+
+**Process glyphs** (Home, section 6.9). These are reproduced from `reference_illustration_2`. Each glyph has exactly one accent element, which is the only thing that changes when the step is active.
+
+| Step | Drawing (96×96) | Accent element when active |
+|---|---|---|
+| Research & Validate | 12 filled points (r 2.5) scattered irregularly over the glyph area, none aligned | One point, which grows to r 4 (the validated problem) |
+| Design | A 3×3 grid of filled points (r 2.5) on a 24px pitch, centred | The centre point |
+| Refinement | Three concentric squares: 64, 40 and 16px | The innermost square |
+| Launch | A 56px square open at the top centre, a 24px square inside it near the bottom, and an arrow rising from the inner square through the gap and out of the top | The arrow |
+| Grow | A short horizontal base line, a vertical trunk, two curved branches from mid-trunk to the upper left and right, and three filled points (r 3) at the tips | The centre tip point |
+
+**Connectors.** In the step row, a 1px horizontal line at glyph mid-height joins each glyph to the next, in `--color-border`. Leave 16px of space on either side so connectors never touch the glyphs. Connectors are HTML or CSS rather than part of the SVGs, so they stretch with the layout.
+
+**Hero illustration** (Home, section 8.1). It shows the hero copy: Clause works alongside experts and researchers to build tools that bring clarity.
+- Left: four or five hollow points (the experts, practitioners and researchers) at different heights.
+- From each hollow point, a smooth curve fans in (the reference's fan construction) to the open side of a three-layer nested-square structure in the centre (Clause's structured approach).
+- From the structure's far side, a single straight path with an arrow runs to one filled outcome point (r 6) on the right.
+- **Accent:** the single path from the structure to the outcome.
+- The scroll behaviour is in section 7.3.
+
+**Venture fallback:** if a venture has no logo, use its initial in Urbanist 500 inside a 1px square. Don't draw a new illustration.
+
+**New illustrations.** Any illustration added later must use only the vocabulary above, pass the purpose rule, and be added to this section first.
 
 ---
 
@@ -384,15 +421,15 @@ This lives in the dark band. It is a **pinned scroll sequence** (section 7.2): t
 - An outer track `<section>` whose height is `100vh + 4 × 60vh`: one step for each 60vh of scrolling.
 - Inside it, a sticky stage: `position: sticky; top: 72px; height: calc(100vh - 72px)`. The stage contains:
   - At the top, the section heading, using the 1–4 / 6–12 split.
-  - Below it, a row of five step buttons. Each is a 96px glyph (5.2) above its step label (`ui`).
+  - Below it, a row of five step buttons. Each is a 96px glyph (5.2) above its step label (`ui`), with connectors between the glyphs (5.2).
   - Below the row, the step panel spanning columns 6–12. It shows the step number (`label`, for example "02 / 05"), the step label (`h3`) and the description (`body-lg`).
-  - A 1px progress line under the glyph row, in `--color-border`. The part already scrolled through is filled in `--color-accent`.
+  - The connectors also show progress. Each connector before the active step turns `--color-accent` over `--duration-fast`, and the rest stay `--color-border`.
 - Active step = `min(4, floor(progress × 5))`, where `progress` is 0–1 through the track.
 
 **Step button states**
 - Default: glyph and label in `--color-text-muted`.
 - Hover: glyph and label in `--color-text`.
-- Active: glyph in `--color-text`, its one motif in `--color-accent`, label underlined, `aria-current="step"`.
+- Active: glyph in `--color-text`, its one accent element (5.2 table) in `--color-accent`, label in `--color-text` with a 1px `--color-accent` underline at a 6px offset, `aria-current="step"`.
 - Focus: the 6.1 ring.
 - Clicking a glyph scrolls the window to the start of that step's segment (smooth scroll). Nothing wraps; step 5 is followed by the next section.
 
@@ -400,7 +437,7 @@ This lives in the dark band. It is a **pinned scroll sequence** (section 7.2): t
 - All five panels are in the DOM in order and stacked in the same grid cell. Inactive panels have `opacity: 0` and `visibility: hidden`. The active panel cross-fades in over `--duration-base`.
 - Keyboard and screen-reader users move through the glyph buttons, which bring each step into view. There is no `aria-live`, so screen readers don't announce every scroll tick.
 
-**Fallback: a static list.** Used below `lg`, when the viewport is less than 640px tall, and under `prefers-reduced-motion`. All five steps are stacked, each with its glyph (64px, accent motif always shown), label and description, separated by `--color-border` hairlines. Nothing is pinned and there's no interaction.
+**Fallback: a static list.** Used below `lg`, when the viewport is less than 640px tall, and under `prefers-reduced-motion`. All five steps are stacked, each with its glyph (64px, accent element always shown), label and description, separated by `--color-border` hairlines. Nothing is pinned and there's no interaction.
 
 ### 6.10 Footer
 
@@ -448,10 +485,10 @@ Pinning means a section sticks while the reader keeps scrolling, and the scroll 
 
 ### 7.3 Hero illustration
 
-- At rest (scroll position 0), the hero drawing shows dots scattered loosely around a faint grid. This state must look finished on its own.
-- As the hero scrolls out of view (progress 0 to 1 across the hero's height), the dots move to their grid positions and the accent motif draws in through `stroke-dashoffset`. The whole drawing moves up 48px slower than the page (a light depth effect). This is the only parallax on the site.
-- **Implementation:** CSS scroll-driven animations (`animation-timeline: view()`) where supported. Browsers without support, and anyone with `prefers-reduced-motion`, see the final ordered state with no motion.
-- Below `md`, it is static (ordered state).
+- **At rest** (scroll position 0): the whole drawing is shown, except that the accent path (from the structure to the outcome) is drawn only to its midpoint, and the outcome point is hollow. This state must look finished on its own.
+- **On scroll:** as the hero scrolls out of view (progress 0 to 1 across the hero's height), the accent path completes through `stroke-dashoffset`, and the outcome point fills at progress 0.8, which reads as clarity being reached. The whole drawing also moves up 48px slower than the page (a light depth effect). This is the only parallax on the site.
+- **Implementation:** CSS scroll-driven animations (`animation-timeline: view()`) where supported. Browsers without support, and anyone with `prefers-reduced-motion`, see the completed state (path complete, point filled) with no motion.
+- **Below `md`:** static, completed state.
 
 ### 7.4 Reduced motion
 
@@ -460,7 +497,7 @@ Under `prefers-reduced-motion: reduce`:
 - Pinned sections use their static fallbacks.
 - The scroll reveal is off; content is simply visible.
 - The core beliefs list shows every line at full `--color-text`.
-- The hero shows its ordered state.
+- The hero shows its completed state.
 - Anchors jump instead of scrolling.
 
 Never animate layout properties (width, height, top). Animate only `opacity`, `transform`, colours and `stroke-dashoffset`.
@@ -553,7 +590,7 @@ No side index; the page is short.
 |---|---|---|---|
 | Header | 64px, "Menu" toggle | 64px, "Menu" toggle | 72px, inline nav |
 | Split layout (1–4 / 6–12) | Stacked; 24px from heading to content | Stacked | Side by side |
-| Hero illustration | Below the text, at most 320px wide, static (ordered state) | Below the text, scroll-linked | Right, columns 8–12, scroll-linked |
+| Hero illustration | Below the text, at most 320px wide, static (completed state) | Below the text, scroll-linked | Right, columns 8–12, scroll-linked |
 | Process | Static list | Static list | Pinned sequence |
 | Values (About) | 1-column list | 2×2 grid | Pinned (2×2 grid if the viewport is under 640px tall) |
 | Carousel card | 85vw | 6 of 8 columns | 5 of 12 columns |
@@ -589,7 +626,7 @@ Don't do any of the following.
 1. **Eyebrow text.** No uppercase kicker above a heading that repeats or decorates it ("OUR PROCESS" above "How a venture gets built", "ABOUT" above "About Us", "WHAT WE DO" above "What we do"). A `label` must state a fact: a sector, a status, a step number or a field name.
 2. **Marketing patterns.** No stats tiles ("3 ventures, 20+ partners"), logo walls, testimonial sliders, "Trusted by", FAQ accordions, newsletter sign-ups, pop-ups or sticky CTA bars.
 3. **Hype.** No exclamation marks, no superlatives, no countdowns, no "Book a demo".
-4. **Decoration without purpose.** No gradients, shadows, glassmorphism, blobs, noise textures or icon sets beside list items. No emoji.
+4. **Decoration without purpose.** No gradients, shadows, glassmorphism, blobs, noise textures or icon sets beside list items. No emoji. No abstract or decorative illustrations, and no text inside illustrations (5.2).
 5. **Photography or AI imagery** of any kind, including headshots.
 6. **Off-token values.** No new hex values, arbitrary Tailwind values (`text-[17px]`, `mt-[37px]`), other radii or one-off durations. If something is needed, add a token here first.
 7. **Font sprawl.** No Urbanist weights other than 400 and 500, no Urbanist in body text, no Helvetica in headings, no italic emphasis, no all-caps headings.
@@ -637,7 +674,6 @@ Copy.md stays as the record. Where this appendix differs, build from this append
 
 ## Appendix C: Open items
 
-- Lofi sketch references for the illustrations, so 5.2's motifs can be finalised.
 - Venture logos and product screenshots (1–3 per venture).
 - Team data (names, titles, backgrounds, LinkedIn URLs).
 - Destinations for the Privacy Policy and Terms of Use pages.
