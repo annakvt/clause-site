@@ -1,6 +1,6 @@
 # Clause website: design specification
 
-Status: v1.1, 2026-12-09 (illustration system finalised from `references/reference_illustration_1` and `_2`)
+Status: v1.4, 2026-12-10 (step name vs step label wording in 2.2)
 Audience: Claude Code and whoever maintains the site after it.
 Stack: Next.js (App Router, TypeScript) with Tailwind CSS. Every decision here is expressed as a CSS custom property first, so it carries over unchanged if the site moves to Webflow.
 
@@ -71,7 +71,7 @@ The palette has no saturated colour, so warmth is the accent: warm Sandstone aga
 
 ### 1.4 Dark bands
 
-A dark band is a full-width section with `data-theme="dark"` that swaps every role token to its dark value. Components inside it need no dark-specific styling.
+A dark band is a full-width section with `data-band="dark"` that swaps every role token to its dark value. Components inside it need no dark-specific styling.
 
 Where dark bands are used:
 - Home: the "How a venture gets built" section.
@@ -79,7 +79,7 @@ Where dark bands are used:
 
 Nowhere else. Two dark bands are never adjacent, so the section before the footer is always light or surface.
 
-**Surface bands** (`data-surface`) use `--color-surface` with a 1px `--color-border` hairline at the top and bottom edges (see 1.3).
+**Surface bands** (`data-band="surface"`) use `--color-surface` with a 1px `--color-border` hairline at the top and bottom edges (see 1.3).
 
 ### 1.5 Checked contrast pairs (WCAG 2.2 AA)
 
@@ -126,10 +126,10 @@ There are eight text styles and no others. Fluid sizes interpolate between a 390
 | `display` | Urbanist 400 | 44 → 72px `clamp(2.75rem, 1.93rem + 3.35vw, 4.5rem)` | 1.05 | -0.02em | Home hero h1 only |
 | `h1` | Urbanist 400 | 36 → 56px `clamp(2.25rem, 1.78rem + 1.9vw, 3.5rem)` | 1.1 | -0.015em | Page titles |
 | `h2` | Urbanist 400 | 28 → 40px `clamp(1.75rem, 1.47rem + 1.14vw, 2.5rem)` | 1.15 | -0.01em | Section headings, core beliefs list, footer tagline |
-| `h3` | Urbanist 500 | 20 → 24px | 1.25 | 0 | Card titles, step labels, value names, feature names |
-| `body-lg` | Body 400 | 18 → 20px | 1.5 | 0 | Hero blurb, page intros, the first paragraph of a section |
+| `h3` | Urbanist 500 | 20 → 24px | 1.25 | 0 | Card titles, capabilities list, the step name in the process panel, value names, feature names |
+| `body-lg` | Body 400 | 18 → 20px | 1.5 | 0 | The hero blurb and page intros only. Everything else in a section, including its first paragraph, is `body` |
 | `body` | Body 400 | 16px | 1.6 | 0 | Everything else |
-| `ui` | Body 400 | 15px | 1.4 | 0 | Nav links, side index, footer links, back links, step labels, field messages, privacy line, legal line |
+| `ui` | Body 400 | 15px | 1.4 | 0 | Nav links, side index, footer links, back links, the step label under each process drawing, field messages, privacy line, legal line |
 | `label` | Body 500 | 13px | 1.3 | 0.06em, uppercase | Sector, status, step numbers, footer column headings, form labels |
 
 Rules:
@@ -153,7 +153,9 @@ Rules:
 --space-5: 24px   --space-10: 128px
 ```
 
-No other values. Common uses:
+No other values for spacing. This scale covers the space between and inside elements: margins, padding and gaps. Fixed component dimensions written in section 6 are separate from it: for example, the 72px and 64px header heights, the 48px and 40px button heights, the 56px logo box, 44px hit areas, the 6px and 3px underline offsets and the 104px scroll margin. Use those as written, and add any new one to section 6 before using it.
+
+Common uses:
 - Section padding (top and bottom): 64px mobile, 96px tablet, 128px desktop.
 - Heading to body: 24px. Body paragraph to paragraph: 16px.
 - Between blocks in a section: 48px mobile, 64px desktop.
@@ -280,7 +282,7 @@ There is one size and two variants, plus a text link.
 | Focus | 6.1 ring | 6.1 ring |
 | Disabled | fill `--color-border`, text `--color-text-muted`, no pointer | border `--color-border`, text `--color-text-muted` |
 
-- Use at most **one primary button per viewport**. A second action is always secondary.
+- Use at most **one primary button per viewport**. A second action is always secondary. The header's **Get in touch** button is exempt: it doesn't count towards this limit.
 - No icons inside buttons, except `↗` after labels that open an external site.
 - `mailto:` buttons use the email address as their label (for example, `info@clause.tech`). Users then know what will happen, and can copy it.
 
@@ -305,7 +307,7 @@ There is one size and two variants, plus a text link.
 
 **Mobile and tablet (below `lg`)**
 - 64px tall. The logo sits at 18px height. On the right is a text button, "Menu", in `ui`.
-- Tapping it opens a full-screen panel in `--color-bg`. It lists the links in `h2` style, stacked with 24px gaps, with the Get in touch button (full width) at the bottom. The "Menu" label becomes "Close".
+- Tapping it opens a panel in `--color-bg` that fills the screen below the header. The header stays visible, so "Close" is always in reach. It lists the links in `h2` style, stacked with 24px gaps, with the Get in touch button (full width) at the bottom. The "Menu" label becomes "Close".
 - Focus is trapped in the panel, Esc closes it, focus returns to the toggle, and body scroll is locked.
 - The panel opens with a fade (`--duration-base`). There's no slide.
 
@@ -397,7 +399,7 @@ Product screenshots sit on `--color-surface` with 16px padding (32px at `lg`), a
   - `lg` and up: 5 columns, so about 2.4 cards are visible and the partial card signals that the track scrolls.
   - `md`: 6 of 8 columns.
   - Mobile: 85% of the viewport.
-- 24px gap between cards. The track starts aligned to the content column and bleeds off the right edge of the viewport.
+- 24px gap between cards. The first card starts at the container's left content edge: the same edge as the section heading (column 1), not the right-hand column of the split. The track bleeds off the right edge of the viewport.
 - Controls: previous and next buttons (40px squares, 1px `--color-border-strong`, `--radius-sm`, `←` and `→`), placed top-right in line with the section heading. Disabled at each end, with the disabled button styling. Swipe, trackpad and keyboard (Tab into the cards) all work natively.
 - No autoplay, no dots, no looping.
 - Below the track: a standalone text link, "See all ventures →", linking to `/ventures`.
@@ -422,7 +424,7 @@ This lives in the dark band. It is a **pinned scroll sequence** (section 7.2): t
 - Inside it, a sticky stage: `position: sticky; top: 72px; height: calc(100vh - 72px)`. The stage contains:
   - At the top, the section heading, using the 1–4 / 6–12 split.
   - Below it, a row of five step buttons. Each is a 96px glyph (5.2) above its step label (`ui`), with connectors between the glyphs (5.2).
-  - Below the row, the step panel spanning columns 6–12. It shows the step number (`label`, for example "02 / 05"), the step label (`h3`) and the description (`body-lg`).
+  - Below the row, the step panel spanning columns 6–12. It shows the step number (`label`, for example "02 / 05"), the step name (`h3`) and the description (`body`).
   - The connectors also show progress. Each connector before the active step turns `--color-accent` over `--duration-fast`, and the rest stay `--color-border`.
 - Active step = `min(4, floor(progress × 5))`, where `progress` is 0–1 through the track.
 
@@ -437,7 +439,7 @@ This lives in the dark band. It is a **pinned scroll sequence** (section 7.2): t
 - All five panels are in the DOM in order and stacked in the same grid cell. Inactive panels have `opacity: 0` and `visibility: hidden`. The active panel cross-fades in over `--duration-base`.
 - Keyboard and screen-reader users move through the glyph buttons, which bring each step into view. There is no `aria-live`, so screen readers don't announce every scroll tick.
 
-**Fallback: a static list.** Used below `lg`, when the viewport is less than 640px tall, and under `prefers-reduced-motion`. All five steps are stacked, each with its glyph (64px, accent element always shown), label and description, separated by `--color-border` hairlines. Nothing is pinned and there's no interaction.
+**Fallback: a static list.** Used below `lg`, when the viewport is less than 640px tall, and under `prefers-reduced-motion`. All five steps are stacked, each with its glyph (64px, accent element always shown), label and description, separated by `--color-border` hairlines. The step counter ("02 / 05") and the `ui` label under each glyph are hidden, so the step name appears once, as the `h3`. Nothing is pinned and there's no interaction.
 
 ### 6.10 Footer
 
@@ -445,13 +447,13 @@ A dark band on every page.
 
 - **Top row:** the logo (`color=white.svg`, 20px) on the left, and the tagline in `h2` spanning columns 6–12: "Clear in reasoning. Simple in design. Reliable in use."
 - **Middle row, at `lg`:** three columns starting at column 6. Each has a `label` heading in `--color-text-muted`:
-  - Pages: Ventures, About Us, Opportunities, Contact
+  - Quick links: Ventures, About Us, Opportunities, Contact
   - Contact: info@clause.tech (mailto), and the address on two lines
-  - Follow: LinkedIn ↗
+  - Socials: LinkedIn ↗
   - Links are `ui`, `--color-text`, with 12px between them. Hover underlines them.
 - **Bottom row:** after a 1px `--color-border` divider, a row of `ui` text in `--color-text-muted`: "© 2026 Clause Technology Inc. All rights reserved." on the left; "Privacy Policy" and "Terms of Use" on the right.
 - Spacing: 96px top padding, 64px between rows, 32px bottom padding.
-- **Mobile:** everything stacks into one column, and the link groups sit in 2 columns (Pages | Contact, then Follow).
+- **Mobile:** everything stacks into one column, and the link groups sit in 2 columns (Quick links | Contact, then Socials).
 
 ---
 
@@ -511,10 +513,10 @@ The copy comes from Copy.md, with the edits in Appendix B. Section order follows
 | # | Section | Background | Layout |
 |---|---|---|---|
 | 1 | Hero | bg | Columns 1–7: the h1 (`display`), the blurb (`body-lg`, 24px below the h1), then the buttons 48px below the blurb: **Get in touch** (primary, to `/contact`) and **See our work** (secondary, to `/ventures`). Columns 8–12: the hero illustration, vertically centred and scroll-linked (7.3). Minimum height is the content plus 128px top and bottom. It is not a full-viewport hero. |
-| 2 | What we do | bg | The 1–4 / 6–12 split. The right column has the body text (first paragraph in `body-lg`), then the capabilities as a list, 48px below. Each capability is one row in `h3`, with a `--color-border` hairline above every row and below the last one. No icons. |
+| 2 | What we do | bg | The 1–4 / 6–12 split. The right column has the body text (`body`), then the capabilities as a list, 48px below. Each capability is one row in `h3`, with a `--color-border` hairline above every row and below the last one. No icons. |
 | 3 | How a venture gets built | **dark** | The process sequence (6.9) |
 | 4 | The model in practice | bg | The heading and blurb use the split, with the carousel controls top-right. Below that is the carousel (6.7). |
-| 5 | Let's talk | surface | The split. Right column: the short body from Appendix B, then the **Get in touch** primary button to `/contact`. |
+| 5 | Let's talk | surface | The split. Right column: the short body from Appendix B (`body`), then the **Get in touch** primary button to `/contact`. |
 | – | Footer | dark | |
 
 ### 8.2 Ventures `/ventures`
@@ -534,7 +536,7 @@ All three are built from one template, with content in `content/ventures.ts` (ty
    - A meta row: the sector `label`, then the status dot and label.
    - "Visit the company ↗" as a standalone text link.
 2. **Body**, with the side index (6.8) in columns 1–3 and the content in columns 5–12. The h2 sections are:
-   - Problem: the problem statement in `body-lg`.
+   - Problem: the problem statement in `body`.
    - Partnership origins: `body`.
    - The product: `body`, then the media frame(s).
    - Key features: a list with a hairline above each row. Each row has the feature name in `h3` and the description in `body`, side by side at `lg` (name in 3 of the content columns, description in 5) and stacked below that. For the BCCA item without a name, write the name "Audit trail"; this is flagged in Appendix B.
@@ -547,11 +549,11 @@ This page has the side index, with these sections: What we believe, Values, Wher
 - **Page head** (no side index yet): the h1 "About Us", then the mission statement in `h2` style as the intro (it's the page's thesis).
 - **What we believe:** the body in `body`, then the core beliefs as a **scroll-highlight list**. The five beliefs are `h2`-sized lines stacked with 16px gaps. The line nearest the vertical centre of the viewport is `--color-text`, and the others are `emperador-500` (3.52:1, which passes for text 24px and larger). The colour change uses `--duration-base`. There are no lines between items and no descriptions. This is the reference 5 pattern.
 - **Values:** a pinned scroll section (7.2), using reference 3's layout.
-  - Stage: the four value names stacked in `h2` style in columns 5–8. The active name is `--color-text`, and the others are `emperador-500`. Next to them, in columns 9–12, is the active value's text in `body-lg`, cross-fading over `--duration-base`.
+  - Stage: the four value names stacked in `h2` style in columns 5–8. The active name is `--color-text`, and the others are `emperador-500`. Next to them, in columns 9–12, is the active value's text in `body`, cross-fading over `--duration-base`.
   - The track is `100vh + 3 × 50vh`.
   - The side index stays visible in columns 1–3 during the pin.
   - Fallback (7.2): a 2×2 grid at `md` and up, 1 column on mobile. Each value has a hairline on top, then its `h3` name and `body` text. Not cards.
-- **Where it started:** the founding story in `body`, with the first paragraph in `body-lg`. Then the milestones as a vertical list. Each milestone has a `label` number ("01"–"04", which carries order), an `h3` headline and `body` text, with a 1px `--color-border` rule on the left joining the items.
+- **Where it started:** the founding story in `body`. Then the milestones as a vertical list. Each milestone has a `label` number ("01"–"04", which carries order), an `h3` headline and `body` text, with a 1px `--color-border` rule on the left joining the items.
 - **The people behind the work:** the blurb, then a team list that is **text only** (no headshots). There are 4 columns at `xl`, 2 at `md` and 1 on mobile. Each entry has a hairline on top, then:
   - the name (`h3`)
   - the title (`label`, muted)
@@ -565,7 +567,7 @@ This page has the side index, with these sections: What we believe, Values, Wher
 
 No side index; the page is short.
 
-- **Page head:** the h1 "Work at Clause", then the body (first paragraph in `body-lg`) in the split.
+- **Page head:** the h1 "Work at Clause", then the body (`body`) in the split.
 - **Open roles:** the split. The body text only; no empty table or list.
 - **Not seeing the right role?:** a surface band, using the split. The body, then **Apply to the talent pool** as a primary button linking to `mailto:careers@clause.tech`. This button breaks the email-as-label rule because the copy defines this label; show `careers@clause.tech` as muted text below the button.
 - **Other ways to work with us:** the heading, then two columns at `md` and up (Advisory roles | Project-based collaborations). Each has a hairline on top, an `h3` and `body`.
@@ -616,6 +618,7 @@ Two rules hold at every width:
 - `lang="en-CA"`.
 - Decorative SVGs get `aria-hidden="true"`. The hero illustration is decorative. Step glyphs are labelled by their buttons.
 - Check before merging: axe shows zero violations, and the site has been tabbed through by hand at 1440px and at 390px.
+- Pinned sections: test both (the Home process sequence and About's Values) at 1024×640, the smallest viewport where they pin. Everything in the stage must fit without clipping or overlapping the header. If it doesn't fit, shorten the copy (7.2).
 
 ---
 
@@ -635,7 +638,7 @@ Don't do any of the following.
 10. **Card overuse.** Values, beliefs, milestones, team entries and capabilities are not cards. Venture cards are the only cards.
 11. **Placeholders in production.** No `[Name]` text, dashed boxes or lorem ipsum. Missing content hides its section.
 12. **A logo larger than the nav.** The logo must not dominate the header (6.3).
-13. **Duplicate calls to action.** No more than one primary button per viewport, and no Contact link next to the Get in touch button.
+13. **Duplicate calls to action.** No more than one primary button per viewport (the header's Get in touch button is exempt), and no Contact link next to the Get in touch button.
 14. **Centred body text.** Text is left-aligned everywhere. Only the 404 page may centre.
 
 ---
@@ -644,7 +647,7 @@ Don't do any of the following.
 
 - All tokens live in **`app/tokens.css`** as CSS custom properties. With Tailwind v4, declare them in `@theme` so that utilities like `bg-bg`, `text-muted`, `p-6` and `text-h2` exist. With Tailwind v3, map the same variables in `tailwind.config.ts`. Either way, the variables are the source of truth. A Webflow rebuild copies them into its Variables panel.
 - Raw palette tokens are named `--sandstone-100` … `--emperador-1000`. Role tokens reference them (`--color-text: var(--emperador-1000)`).
-- Dark bands use `[data-theme="dark"] { --color-bg: var(--emperador-1000); … }`. That's the only theme mechanism. There is no system dark mode.
+- Dark bands use `[data-band="dark"] { --color-bg: var(--emperador-1000); … }`. Surface bands use `[data-band="surface"]` (1.4). That's the only theme mechanism. There is no system dark mode. Don't use `data-theme` anywhere: hosts and theme tools may set it on `<html>`, which would turn the whole page dark.
 - Type styles are single utilities (`.text-display`, `.text-h1` … `.text-label`) that set the family, size, line height, tracking and weight together. Components don't combine their own.
 - Shared components: `Header`, `MobileMenu`, `Footer`, `Button`, `TextLink`, `VentureCard`, `VentureCarousel`, `ProcessSequence`, `ValuesPinned`, `HeroIllustration`, `SideIndex`, `MediaFrame`, `BeliefsList`, the `useScrollProgress` hook, `Section` (which handles padding, background and the split layout), and later `ContactForm`.
 - Content lives in typed files under `content/` (`ventures.ts`, `team.ts`, `process.ts`). Page files hold layout, not copy.
@@ -664,13 +667,35 @@ Copy.md stays as the record. Where this appendix differs, build from this append
    The other two paragraphs are unchanged.
 3. **Process step descriptions**: trimmed to about 45 words or fewer so the callout fits without scrolling:
    - *Research & Validate:* We start with the problem, not the solution. With SME partners and academic advisors, we map the structural gap: unclear decisions, hard-to-follow processes, systems people work around rather than trust. Then we validate that a structured tool can meaningfully address it.
-   - *Design:* Unchanged.
+   - *Design:* Unchanged, except that the em-dash aside becomes brackets: "…flow through the system (traceable, consistent, auditable) is established…"
    - *Refinement:* Unchanged.
    - *Launch:* A Clause venture launches when it works in the real world, not just in a demo. Once the product is stable and trusted, it becomes its own entity, and Clause stays on as its technical arm, iterating as it meets the field.
    - *Grow:* Every venture makes the next one stronger. Problems surface new questions, partners join a wider network, and knowledge compounds into an interconnected portfolio, each venture improving its sector and informing the work that follows.
 4. **Contact page**: the intro paragraph ("We welcome exploratory conversations…") is the page intro. The line "We are always interested in speaking with practitioners…" is removed, because it repeats the list above it. The section ends with "If you believe a process, decision, or system could be made clearer, more reliable, or easier to navigate, we'd like to hear about it."
 5. **BCCA key features**: the last item needs a name. Proposed: **Audit trail.**
 6. **Inquiry options**: "Media Inquiry" becomes "Media inquiry", and "Something else" moves to the end.
+7. **Punctuation**: a full stop is added at the end of the hero blurb ("…clarity, trust, and reliability matter.") and of Lode's one-line description ("Program management tool for complex mining operations."). Em-dash asides inside sentences become brackets (as in items 2 and 3).
+
+### UI labels not in Copy.md
+
+These interface labels come from this spec, not from Copy.md. Review them with the copy owner; change them here, not in components.
+
+| Label | Where |
+|---|---|
+| Skip to content | Skip link (6.3) |
+| Menu / Close | Mobile menu toggle (6.3) |
+| See all ventures → | Below the Home carousel (6.7) |
+| Previous ventures / Next ventures | Carousel button labels for screen readers (6.7) |
+| 01 / 05 … 05 / 05 | Step counter in the process sequence (6.9) |
+| ← All ventures | Back link on venture pages (8.3) |
+| Visit the company ↗ | Venture page head (8.3) |
+| Next: [venture name] → | Bottom of each venture page (8.3) |
+| Audit trail | Name for the unnamed BCCA feature (item 5) |
+| Enter your name. / Enter a message. | Form errors (6.5) |
+| Sending… | Form submit, while sending (6.5) |
+| Something went wrong. Email us at info@clause.tech instead. | Form failure (6.5) |
+| Page not found. / Go to the home page | 404 page (8.7) |
+| LinkedIn ↗ | Footer, Contact page, team entries |
 
 ## Appendix C: Open items
 
