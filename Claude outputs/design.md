@@ -84,6 +84,7 @@ Urbanist (`--display`) is for headings, nav, labels, buttons, links and meta. He
 | Body | body | 15–16px / 1.38–1.42 | .012em | Paragraph block 460–640px wide; `p + p` margin 1.15em |
 | Description (under cards) | body | 14px / 1.62 | .012em | `--mid`, max-width 34em |
 | Meta (sector, status) | display or body | 13px / 1.3 | .012em | `--mid` on light, `--stone` on dark |
+| Form topic label (Contact [2]) | display 400 | 16px / 1.3 | .012em | `--stone`, after a 10×10 accent square with a 12px gap. It matches the fields and chips, not 13px meta |
 | Step counter `.k` ("01 / 05") | display 400 | 13px / 1 | .08em | opacity .55, tabular-nums |
 | Footer column label | body **500** | 12px / 1.2 | .08em | UPPERCASE, accent |
 | Scroll cue | display 400 | 13px / 1 | | `--mid` or `--stone`, with a bobbing chevron |
