@@ -592,15 +592,15 @@ layout(); frame();
 
 /* ---------------- Ventures index (copy: Copy.md, with design.md Appendix B punctuation) ---------------- */
 const VENTURES = [
-  { name: 'Lode', domain: 'Mineral Exploration', desc: 'Program management tool for complex mining operations.', img: 'images/lode.jpg' },
-  { name: 'Wake', domain: 'Maritime Domain Awareness', desc: 'Technology for maritime crime investigation and ocean governance, making complex risk data understandable and actionable.', img: 'images/wake.jpg' },
-  { name: 'Building Code Compliance Advisor', domain: 'Architecture & Construction', desc: 'Automating building code compliance checks to make the permit process faster, clearer, and more reliable.', img: 'images/bcca.jpg' },
+  { name: 'Lode', domain: 'Mineral Exploration', desc: 'Program management tool for complex mining operations.', img: 'images/lode.jpg', href: 'ventures/lode/' },
+  { name: 'Wake', domain: 'Maritime Domain Awareness', desc: 'Technology for maritime crime investigation and ocean governance, making complex risk data understandable and actionable.', img: 'images/wake.jpg', href: 'ventures/wake/' },
+  { name: 'Building Code Compliance Advisor', domain: 'Architecture & Construction', desc: 'Automating building code compliance checks to make the permit process faster, clearer, and more reliable.', img: 'images/bcca.jpg', href: 'ventures/bcca/' },
 ];
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 {
   const wrap = document.getElementById('vwrap'), list = document.getElementById('vindex');
   const reducedIdx = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  list.innerHTML = VENTURES.map((v, i) => `<li><a class="vrow" href="ventures/">
+  list.innerHTML = VENTURES.map((v, i) => `<li><a class="vrow" href="${v.href || 'ventures/'}">
     <span class="k">${String(i + 1).padStart(2, '0')}</span>
     <span><span class="rn">${esc(v.name)}</span><span class="desc">${esc(v.desc)}</span></span>
     <span class="meta">${esc(v.domain)}</span>

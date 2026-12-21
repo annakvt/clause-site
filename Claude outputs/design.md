@@ -173,7 +173,7 @@ A counter `.k` ("01 / 05"), then an h2 at 26–34px, 18px below, then 17px body 
 - Two columns, `9.5em 1fr`, with a 20px gap. The term is `<b>` in display 500 at 17px and the text is 16px/1.5.
 - It stacks under 820px.
 
-### Detail page (venture template, `#lode-page`)
+### Detail page (venture template, `ventures/lode/`)
 - On the left is a sticky grayscale photo panel from `--head-top` to the bottom of the window. On the right, in order:
   - "‹ All ventures" back link
   - Meta
@@ -181,7 +181,7 @@ A counter `.k` ("01 / 05"), then an h2 at 26–34px, 18px below, then 17px body 
   - Lede
   - Then a grid of a 170px sticky stepper and the numbered subsections, ending with "Visit the company" and the primary button
 - **Arrival:** the copy fades up 14px and the stepper items slide in 18px from the right. Stagger them by `--i × 70ms` (.7s opacity, .8s `cubic-bezier(.2,.7,.2,1)`).
-- **From the list:** the neighbouring cards fade out (.22s). The clicked photo holds for a beat, then flies into the panel over 1000ms (`cubic-bezier(.65,0,.25,1)`) and its shadow drops away. Use `history.pushState` so that Back returns to the list at the same scroll position. Move focus to the h1.
+- **From the list:** the neighbouring cards fade out (.22s). The clicked photo holds for a beat, then flies into the panel over 1000ms (`cubic-bezier(.65,0,.25,1)`) and its shadow drops away. Each venture is its own page: the list page runs the flight on a real copy of the photo, landing exactly where the venture page's panel sits, then navigates under it (a cross-document View Transition crossfades the pages). "All ventures" steps back through history when the visitor came from the list, so it returns at the same scroll position.
 
 ### Network labels (home [1])
 - A `--dark` box with a 1px accent outline and an 18px solid accent square flush on its left edge as the node. Text is mono 500 14px in `--light`.

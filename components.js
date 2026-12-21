@@ -2,12 +2,13 @@
    Usage: <body data-page="home|ventures|about|opportunities|contact">, then
      <script src="components.js" data-part="header"></script>   where the header goes (top of <body>)
      <script src="components.js" data-part="footer"></script>   where the footer goes
-   (prefix ../ on subpages). Each tag is a plain, synchronous script that writes its markup in place of itself, so
+   (prefix ../ on subpages, ../../ on venture pages, which also set data-root="../../"). Each tag is a plain, synchronous script that writes its markup in place of itself, so
    the header and footer are in the DOM before the page's own scripts look for #navmask, header or #fcube. */
 (function () {
   const me = document.currentScript;
   const page = document.body.dataset.page || 'home';
-  const root = page === 'home' ? '' : '../';
+  // pages deeper than one folder (ventures/lode/) set <body data-root="../../">
+  const root = document.body.dataset.root ?? (page === 'home' ? '' : '../');
   const url = p => root + p + '/';
   const cur = p => (p === page ? ' aria-current="page"' : '');
 
