@@ -252,8 +252,6 @@
 
 ## **OBJECTIVE:** *Answer the question a visitor asks after the home page makes them curious: who are these people, and do I trust them?*
 
-## Mission and Values
-
 * Section headline: \[What we believe\]  
 * Mission statement: \[At Clause, we build focused, credible products that address real operational pain points in environments where rules, clarity, and reliability matter.\]  
 * Body:   
@@ -268,7 +266,8 @@
   * \[Compliance is a design principle, not a constraint.\]  
   * \[Products must work in the real world, not just in concept.\]  
   * \[Technology should support human judgment, not replace it.\]  
-* Values  
+
+* Section headline: Our values  
   * Curiosity  
     * Headline: \[Curiosity\]  
     * Body: \[We approach complex systems with a desire to understand deeply. We value continuous learning, and we encourage contributions beyond job titles or silos.\]  
@@ -281,8 +280,6 @@
   * Courage and Confidence  
     * Headline: \[Courage and Confidence\]  
     * Body: \[We take principled risks, challenge assumptions, and make decisions with care.\]
-
-## Founding Story
 
 * Section headline: \[Where it started\]  
 * Body:   
@@ -305,9 +302,7 @@
     * Headline: \[Mineral exploration\]  
     * Body: \[Our most recent venture is in the mineral exploration space \- a program management platform designed to bring structure and clarity to complex operational decisions including budget tracking, reporting, and program oversight.\]
 
-## Team
-
-* Section headline: \[The people behind the work\]  
+* Section headline: \[Our team\]  
 * Blurb: \[Clause brings together people from design, engineering, research, and industry. What we share is less a background than a way of working: carefully, collaboratively, and with a genuine interest in getting the structure right.\]  
 * Team member profiles (x8)  
   * Name  

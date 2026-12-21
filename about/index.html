@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About us | Clause</title>
+<meta name="claude:search" content="The About us page of the Clause venture studio site, in development. Warm off-white, stone and olive-black bands with a chartreuse accent and square corners: a large opening statement beside a dot-matrix pixel field with a faint decision tree running through it, a dark scene pinned while you scroll that steps through five core beliefs in large type, value cards with a pixel trail on hover, an origin story beside a line-drawn box whose sides pop apart and which turns to a new side for each milestone, a team grid of headshots drawn as dot-matrix pixel portraits, and a join-us call to action.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root { --light: #F3F2EC; --stone: #CDCBC1; --mid: #4F4B3E; --dark: #2B2A22; --accent: #F1FF57;
+    --ink: var(--dark); --paper: var(--light); --muted: var(--stone); --stage-end: var(--stone);
+    --display: "Urbanist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --body: "Helvetica Neue", Helvetica, Arial, sans-serif; --pad: clamp(20px, 6.3vw, 81px);
+    --hdr: 91px; --hpb: 20px; --head-top: calc(var(--hdr) - var(--hpb) + clamp(36px, 5vh, 48px)); }
+  * { box-sizing: border-box; min-width: 0; }
+  html { background: var(--light); }
+  body { margin: 0; background: var(--light); color: var(--ink); font: 16px/1.4 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; font-weight: 400; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body id="top">
+
+<style>
+  #navmask { position: fixed; top: 0; left: 0; right: 0; z-index: 9; pointer-events: none; background: var(--dark); }
+  header { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px calc(var(--pad) * .63) 0; pointer-events: none; color: var(--ink); }
+  header .home { pointer-events: auto; display: block; padding: 4px 0; border: 0; }
+  .hlogo { display: block; width: clamp(110px, 11vw, 150px); height: auto; }
+  header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px clamp(20px, 4.3vw, 55px); pointer-events: auto; }
+  header nav a { font: 400 18px/1 var(--display); padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  header nav a:hover { border-bottom-color: currentColor; }
+  /* "Get in touch": chartreuse over dark backgrounds, dark with light text over light ones (header[data-bg] is set by syncHeaderColor) */
+  header nav a.cta { --cta-bg: var(--accent); --cta-fg: var(--dark); --cta-hover: #E3F23A;
+    background: var(--cta-bg); color: var(--cta-fg); padding: 10px 18px; margin: -4px 0; border: 0; border-radius: 0; transition: background-color .25s, color .25s, transform .2s; }
+  header[data-bg="light"] nav a.cta { --cta-bg: var(--dark); --cta-fg: var(--light); --cta-hover: var(--mid); }
+  header nav a.cta:hover { background: var(--cta-hover); transform: translateY(-1px); }
+  header nav a.cta:focus-visible { outline: 2px solid var(--cta-bg); outline-offset: 3px; }
+  @media (max-width: 640px) { header { padding-top: 20px; align-items: flex-start; } header nav a { font-size: 15px; } header nav a.cta { padding: 8px 14px; } .hlogo { width: 92px; margin-top: 2px; } header .home { flex: none; } header nav { gap: 6px 14px; } }
+</style>
+<div id="navmask"></div>
+<header data-bg="light">
+  <a class="home" href="#top" aria-label="Clause Technology, home"><svg class="hlogo" aria-hidden="true" viewBox="0 0 200 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#hlogoClip)">
+<path d="M13.2653 0.136023C13.1463 0.15303 12.7636 0.212554 12.415 0.263574C11.0289 0.459153 9.28573 1.00337 7.99321 1.65813C4.13266 3.60541 1.31804 7.20235 0.391168 11.3945C-0.561213 15.7058 0.280624 19.966 2.79763 23.5119C3.45239 24.4387 5.05954 26.0289 6.03743 26.7177C10.5953 29.9405 16.6922 30.3741 21.5987 27.8401C23.9541 26.6156 26.0714 24.5833 27.3725 22.2789C28.0187 21.1394 28.0782 21.2755 26.7262 20.7058C26.0799 20.4336 25.4337 20.1615 25.2891 20.102L25.017 19.9915L24.6259 20.6887C23.2568 23.1292 21.114 24.966 18.5544 25.8843C17.3725 26.3095 16.3265 26.4711 14.8384 26.4711C13.3333 26.4796 12.4915 26.352 11.182 25.9353C7.56804 24.7704 4.65137 21.6411 3.70749 17.8826C2.55954 13.3248 3.99661 8.59691 7.41498 5.73977C9.55783 3.93705 11.9898 3.0697 14.8384 3.06119C17.1004 3.06119 19.0391 3.63942 21.0034 4.90643C22.381 5.79929 24.1837 7.8316 24.7789 9.15814C24.864 9.36222 24.9745 9.52378 25.017 9.52378C25.1361 9.52378 27.7466 8.41834 27.8316 8.34181C27.9762 8.19725 27.0748 6.64963 26.233 5.5697C23.9456 2.64453 20.6293 0.739766 16.9048 0.212555C16.1225 0.102011 13.835 0.0594924 13.2653 0.136023ZM155.995 0.144527C155.374 0.221058 154.005 0.544188 153.452 0.739766C151.182 1.55609 149.26 3.23977 148.512 5.0765C148.095 6.11392 148.01 6.59861 148.01 7.90813C148.019 8.98807 148.044 9.23466 148.248 9.90643C148.682 11.335 149.388 12.3469 150.595 13.2568C151.913 14.2517 153.35 14.8384 156.905 15.8503C160.332 16.8282 161.327 17.1938 162.466 17.8996C164.031 18.8775 164.685 20.1105 164.609 21.9132C164.575 22.7296 164.549 22.8401 164.218 23.5034C163.155 25.6377 160.23 26.8622 156.913 26.5391C155.595 26.42 154.736 26.1905 153.75 25.7143C153.087 25.3911 152.823 25.1956 152.211 24.5918C151.582 23.9626 151.412 23.733 151.08 23.0442C150.867 22.602 150.638 21.9898 150.578 21.6922C150.519 21.3945 150.425 21.1309 150.366 21.1139C150.272 21.0799 149.643 21.199 147.687 21.6156C147.321 21.6922 147.279 21.7177 147.279 21.9387C147.279 22.2704 147.662 23.5459 147.951 24.1922C148.75 25.9524 150.434 27.5595 152.364 28.4013C155.476 29.7704 159.558 29.8384 162.713 28.5799C165.434 27.483 167.296 25.4336 167.832 22.9251C167.925 22.483 167.951 22.0153 167.917 21.1734C167.815 18.4949 166.76 16.6751 164.498 15.2636C163.223 14.4643 161.76 13.92 158.418 13.0017C155.383 12.1768 154.141 11.7007 153.061 10.9694C151.888 10.17 151.276 9.03058 151.276 7.65303C151.276 6.48807 151.675 5.55269 152.56 4.65983C154.048 3.17174 156.837 2.55099 159.413 3.14623C161.854 3.71596 163.725 5.55269 164.26 7.92514C164.379 8.45235 164.413 8.51188 164.575 8.46936C164.668 8.45235 165.383 8.30779 166.139 8.15473C167.066 7.97616 167.551 7.84011 167.577 7.76358C167.645 7.59351 167.321 6.42004 166.998 5.64623C166.259 3.87752 164.685 2.20235 162.874 1.27548C161.964 0.807792 160.604 0.382624 159.515 0.221059C158.69 0.0935082 156.701 0.0509898 155.995 0.144527ZM42.0068 29.0816H59.6089V26.1054H45.2381V0.510173H42.0068V29.0816ZM109.975 10.3911C110 21.233 109.966 20.5017 110.51 22.1513C111.242 24.3877 112.687 26.25 114.702 27.568C118.291 29.9064 123.554 30.1275 127.534 28.1037C130.383 26.6496 132.194 24.2942 133.019 21.0034C133.197 20.2891 133.197 20.1275 133.223 10.3911L133.257 0.510173H130.017L129.975 20.0255L129.779 20.7058C129.133 23.0017 127.704 24.6853 125.561 25.6802C123.223 26.7772 119.975 26.7772 117.636 25.6887C115.527 24.7024 114.167 23.1292 113.461 20.8588L113.223 20.1105L113.18 0.510173H109.94L109.975 10.3911ZM182.313 29.0816H200L199.983 27.6105L199.957 26.1479L192.755 26.1224L185.544 26.1054V16.2415L192.543 16.2245L199.532 16.199L199.558 14.7704L199.575 13.3503H185.544V3.40133H200V0.510173H182.313V29.0816Z" fill="currentColor"/>
+<path d="M83.5936 0.264301H86.3417L91.2964 14.926L97.0029 29.5876H94.0265L91.8482 22.8454H78.0872L75.9298 29.5876H72.9325L78.2631 14.926L83.5936 0.264301ZM79.3858 20.0785H90.5496L84.9572 4.76752L79.3858 20.0785Z" fill="currentColor"/>
+</g>
+<path d="M1.48438 54.4333V44.0908H2.60718V48.6927H11.8268V49.8155H2.60718V54.4333H1.48438Z" fill="currentColor"/>
+<path d="M21.094 44.5786H27.7893V45.7039H22.3068V48.492H27.3767V49.5548H22.3068V52.668H27.883V53.762H21.094V44.5786ZM45.547 44.3286C46.7098 44.3286 47.6121 44.6349 48.2539 45.2475C48.8957 45.8602 49.252 46.5562 49.3229 47.3355H48.1101C47.9726 46.7437 47.6975 46.2749 47.2849 45.9289C46.8765 45.583 46.3014 45.4101 45.5595 45.4101C44.6552 45.4101 43.9237 45.7289 43.3653 46.3665C42.811 47 42.5338 47.9732 42.5338 49.2859C42.5338 50.3612 42.7839 51.2343 43.284 51.9053C43.7883 52.5721 44.5385 52.9055 45.5345 52.9055C46.4514 52.9055 47.1495 52.5534 47.6288 51.849C47.883 51.4781 48.0726 50.9905 48.1976 50.3862H49.4104C49.302 51.3531 48.9436 52.1637 48.3352 52.818C47.6058 53.6057 46.6223 53.9995 45.3845 53.9995C44.3176 53.9995 43.4216 53.6765 42.6964 53.0305C41.742 52.1762 41.2648 50.8571 41.2648 49.0734C41.2648 47.7189 41.6232 46.6083 42.3401 45.7414C43.1152 44.7995 44.1842 44.3286 45.547 44.3286ZM63.1235 44.5786H64.38V48.3732H69.1561V44.5786H70.4127V53.762H69.1561V49.4672H64.38V53.762H63.1235V44.5786ZM84.5071 44.5786H85.9762L90.6147 52.0178V44.5786H91.7962V53.762H90.4022L85.6949 46.329V53.762H84.5071V44.5786ZM109.885 44.3286C111.507 44.3286 112.707 44.8495 113.486 45.8914C114.095 46.7041 114.399 47.7439 114.399 49.0109C114.399 50.382 114.051 51.5219 113.355 52.4304C112.538 53.4973 111.373 54.0308 109.86 54.0308C108.448 54.0308 107.337 53.564 106.528 52.6305C105.807 51.7303 105.447 50.5925 105.447 49.2172C105.447 47.9752 105.755 46.9125 106.372 46.029C107.164 44.8954 108.335 44.3286 109.885 44.3286ZM110.01 52.918C111.106 52.918 111.898 52.5263 112.386 51.7428C112.878 50.9551 113.124 50.0507 113.124 49.0296C113.124 47.9502 112.84 47.0813 112.273 46.4228C111.711 45.7643 110.94 45.4351 109.96 45.4351C109.01 45.4351 108.235 45.7622 107.635 46.4166C107.035 47.0667 106.735 48.0273 106.735 49.2985C106.735 50.3153 106.991 51.1739 107.504 51.874C108.02 52.57 108.856 52.918 110.01 52.918ZM128.049 44.5786H129.293V52.668H133.945V53.762H128.049V44.5786ZM151.302 44.3286C152.923 44.3286 154.124 44.8495 154.903 45.8914C155.512 46.7041 155.816 47.7439 155.816 49.0109C155.816 50.382 155.468 51.5219 154.772 52.4304C153.955 53.4973 152.79 54.0308 151.277 54.0308C149.864 54.0308 148.754 53.564 147.945 52.6305C147.224 51.7303 146.864 50.5925 146.864 49.2172C146.864 47.9752 147.172 46.9125 147.789 46.029C148.581 44.8954 149.752 44.3286 151.302 44.3286ZM151.427 52.918C152.523 52.918 153.315 52.5263 153.803 51.7428C154.295 50.9551 154.54 50.0507 154.54 49.0296C154.54 47.9502 154.257 47.0813 153.69 46.4228C153.128 45.7643 152.357 45.4351 151.377 45.4351C150.427 45.4351 149.652 45.7622 149.052 46.4166C148.452 47.0667 148.152 48.0273 148.152 49.2985C148.152 50.3153 148.408 51.1739 148.92 51.874C149.437 52.57 150.273 52.918 151.427 52.918ZM173.436 44.3411C174.299 44.3411 175.045 44.5078 175.674 44.8412C176.587 45.3205 177.145 46.1602 177.349 47.3605H176.118C175.968 46.6895 175.657 46.2019 175.186 45.8977C174.715 45.5893 174.122 45.4351 173.405 45.4351C172.555 45.4351 171.838 45.7539 171.254 46.3915C170.675 47.0292 170.385 47.9794 170.385 49.2422C170.385 50.3341 170.625 51.2239 171.104 51.9115C171.583 52.595 172.365 52.9368 173.448 52.9368C174.278 52.9368 174.963 52.6971 175.505 52.2179C176.051 51.7344 176.33 50.9551 176.343 49.8798H173.467V48.8484H177.499V53.762H176.699L176.399 52.5804C175.978 53.043 175.605 53.364 175.28 53.5432C174.734 53.8516 174.04 54.0058 173.198 54.0058C172.111 54.0058 171.175 53.6536 170.392 52.9493C169.537 52.0657 169.11 50.853 169.11 49.311C169.11 47.7731 169.527 46.5499 170.36 45.6414C171.152 44.7745 172.177 44.3411 173.436 44.3411ZM190.881 44.5786H192.331L194.97 48.9921L197.608 44.5786H199.064L195.595 50.0611V53.762H194.351V50.0611L190.881 44.5786Z" fill="currentColor"/>
+<defs>
+<clipPath id="hlogoClip">
+<rect width="200" height="29.7619" fill="currentColor"/>
+</clipPath>
+</defs>
+</svg></a>
+  <nav aria-label="Main">
+    <a href="#ventures">Ventures</a>
+    <a href="#about" aria-current="page">About us</a>
+    <a href="#opportunities">Opportunities</a>
+    <a class="cta" href="#contact">Get in touch</a>
+  </nav>
+</header>
+
+<style>
+  /* ---------- shared pieces ---------- */
+  .band { padding: var(--head-top) var(--pad) clamp(110px, 12vw, 170px); }
+  .on-light { background: var(--light); color: var(--ink); }
+  .on-stone { background: var(--stone); color: var(--ink); }
+  .on-dark { background: var(--dark); color: var(--paper); }
+  .sec-head { font: 500 clamp(21px, 2.05vw, 26px)/1.13 var(--display); letter-spacing: -.002em; }
+  .sec-head .n { display: inline-block; margin-right: 1.95em; }
+  .after-head { margin-top: clamp(48px, 7vw, 96px); }
+  .k { font: 400 13px/1 var(--display); letter-spacing: .08em; opacity: .55; font-variant-numeric: tabular-nums; }
+  .lede { font: 400 clamp(19px, 1.65vw, 23px)/1.3 var(--display); max-width: 24em; color: var(--mid); }
+  .on-dark .lede { color: var(--stone); }
+  .copy p { font-size: 16px; line-height: 1.42; letter-spacing: .012em; max-width: 34em; }
+  .copy p + p { margin-top: 1.15em; }
+  .meta { font-size: 13px; line-height: 1.3; letter-spacing: .012em; color: var(--mid); }
+  .on-dark .meta { color: var(--stone); }
+  .tlink { display: inline-flex; gap: 8px; font: 400 15px/1 var(--display); padding: 6px 0; border-bottom: 1px solid currentColor; transition: opacity .2s; }
+  .tlink:hover { opacity: .75; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; font: 400 18px/1 var(--display); background: var(--dark); color: var(--light); transition: background-color .25s, transform .2s; }
+  .btn:hover { background: var(--mid); transform: translateY(-1px); }
+  .on-dark .btn { background: var(--accent); color: var(--dark); }
+  .on-dark .btn:hover { background: #E3F23A; }
+  .icon { width: 64px; height: 64px; display: block; }
+  /* headshot placeholder: dark backing, a stone head-and-shoulders in square pixels */
+  .shot { position: relative; aspect-ratio: 4 / 5; background: var(--dark); overflow: hidden; }
+  .shot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ph-note { font-size: 13px; color: var(--mid); letter-spacing: .012em; }
+  .on-dark .ph-note { color: var(--stone); }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(48px, 5vw, 64px) clamp(24px, 3.1vw, 40px); list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 1100px) { .grid4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .grid4 { grid-template-columns: minmax(0, 1fr); } }
+  .person .shot { margin-bottom: 18px; }
+  .person h3 { font: 400 clamp(20px, 1.7vw, 23px)/1.15 var(--display); }
+  .person .meta { margin-top: 6px; }
+  .person .bio { margin-top: 14px; font-size: 14px; line-height: 1.62; letter-spacing: .012em; color: var(--mid); }
+  .on-dark .person .bio { color: var(--stone); }
+  .person .tlink { margin-top: 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); column-gap: clamp(32px, 9vw, 130px); row-gap: 40px; align-items: start; }
+  @media (max-width: 819px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<!-- =====================================================================
+     About us (direction C, "Scroll story"). Like the home page: a pinned scene scrubbed by scroll walks through the five
+     core beliefs, values are dark cards on stone with the pixel trail, milestones
+     are a clickable horizontal stepper, and the team gets the pixel-wash cards.
+====================================================================== -->
+<style>
+  /* [1] hero: the section is cut short so the dark [2] band and its heading show at the fold (no scroll cue).
+     The statement uses the footer tagline style; the pixel field runs to the section's bottom edge and stops
+     exactly at the top of the dark band. */
+  .C .intro-band { display: flex; flex-direction: column; min-height: calc(100svh - var(--head-top) - clamp(56px, 7vh, 80px)); padding-bottom: 0; }
+  .C .hero { flex: 1; display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); margin-top: clamp(48px, 7vw, 96px); }
+  .C .htext { padding-bottom: clamp(56px, 8vh, 96px); }
+  .C .statement { font: 400 clamp(30px, 3.3vw, 46px)/1.1 var(--display); letter-spacing: -.01em; max-width: 13em; }
+  .C .htext .copy { margin-top: clamp(24px, 3vw, 36px); }
+  .C .htext .copy p { color: var(--mid); }
+  .C .hfield { position: relative; min-height: 280px; }
+  .C .hfield canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  @media (max-width: 819px) { .C .hero { grid-template-columns: minmax(0, 1fr); } .C .htext { padding-bottom: 40px; } .C .hfield { flex: none; height: clamp(240px, 62vw, 420px); min-height: 0; } }
+  /* pinned beliefs scene */
+  .C .pin { position: relative; height: 360vh; background: var(--dark); color: var(--paper); }
+  .C .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: center; padding: var(--hdr) var(--pad) 0; }
+  /* the heading sits in one of the grid's rows: the script anchors the grid's lines to it */
+  .C .stage .ghead { position: absolute; z-index: 1; left: var(--pad); top: var(--head-top); color: var(--paper); }
+  .C .bstep { list-style: none; margin: 0; padding: 0; }
+  .C .bstep li { position: relative; display: flex; align-items: center; gap: 14px; height: 34px; font: 400 16px/1 var(--display); opacity: .42; transition: opacity .25s; }
+  .C .bstep li.done { opacity: .72; } .C .bstep li.on { opacity: 1; }
+  .C .bstep .node { width: 9px; height: 9px; box-shadow: inset 0 0 0 1px currentColor; flex: none; }
+  .C .bstep li.done .node, .C .bstep li.on .node { background: var(--accent); box-shadow: none; }
+  .C .bstep li .seg { position: absolute; left: 4px; top: 22px; width: 1px; height: 24px; background: rgba(243, 242, 236, .2); }
+  .C .bstep li .seg i { position: absolute; inset: 0 0 auto; height: 0; background: var(--accent); }
+  /* the grid, the letters and the pixel field are all drawn on one canvas behind the stepper */
+  .C .gstage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .C .bstep { position: relative; z-index: 1; }
+  .C .bstep li .name { background: var(--dark); padding: 2px 4px; margin: -2px -4px; }
+  @media (max-width: 820px) { .C .stage { grid-template-columns: minmax(0, 1fr); align-content: start; } .C .bstep { display: flex; gap: 10px; position: absolute; left: var(--pad); bottom: 28px; } .C .bstep .name, .C .bstep .seg { display: none; } }
+  /* values: dark cards on stone */
+  .C .vcards { margin-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  @media (max-width: 1100px) { .C .vcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .C .vcards { grid-template-columns: minmax(0, 1fr); } }
+  .C .vcard { position: relative; display: flex; flex-direction: column; height: clamp(380px, calc(100vh - 330px), 460px); padding: 30px 26px 28px; color: var(--paper); isolation: isolate; outline: none; }
+  .C .vcard::before { content: ""; position: absolute; inset: 0; background: var(--dark); z-index: -2; transition: inset .45s cubic-bezier(.2, .7, .2, 1); }
+  .C .vcard:hover::before, .C .vcard:focus-visible::before { inset: -7px; }
+  .C .vcard:focus-visible { outline: 2px solid var(--dark); outline-offset: 10px; }
+  .C .vcard .trail { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); z-index: -1; pointer-events: none; }
+  /* large icon art filling the top of the card; some of it runs off the card's edges and is cut there */
+  /* the art takes whatever height is left above the title (never overlapping it) and scales down to fit that space,
+     so it is never cut at the bottom; it still runs off the card's top and side edges where the drawing does */
+  /* every card's art box gets the same height (the room left on the most crowded card, set by script), so the
+     filled squares come out the same size on every card */
+  .C .vcard .vart { flex: none; height: var(--art-h, 40%); min-height: 0; width: calc(100% + 52px); margin: -30px -26px 36px; display: block; color: var(--accent); overflow: hidden; pointer-events: none; }
+  .C .vcard .vart * { vector-effect: non-scaling-stroke; }
+  /* titles and first body lines line up across cards: the art above has one shared height and the titles one shared
+     (min-)height, both set by script; any leftover space sits under the body text instead */
+  .C .vcard h3 { margin-top: 0; font: 400 clamp(24px, 2.2vw, 30px)/1.1 var(--display); }
+  .C .vcard p { margin-top: 16px; font-size: 15px; line-height: 1.42; letter-spacing: .012em; }
+  /* milestones: horizontal stepper on light */
+  /* milestones: an exploded cube on the left (its four sides pop off as the section comes into view) and the current
+     milestone with back/forward arrows on the right; the arrows turn the cube a quarter turn to the next face */
+  .C .mile { margin-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 32px; align-items: center; }
+  .C .mcube { display: block; width: min(100%, 520px); aspect-ratio: 1; margin: 0 auto; }
+  .C .copy.origin p { max-width: 46em; }   /* starts at the heading's left edge, with longer lines than other body text */
+  .C .mpanel { min-height: 0; }
+  .C .mpanel .mtext { min-height: 15em; display: flex; flex-direction: column; justify-content: flex-end; }
+  .C .mpanel .k { display: block; margin-bottom: 18px; }
+  .C .mpanel .pn { margin-top: 36px; }
+  @media (max-width: 819px) { .C .mile { grid-template-columns: minmax(0, 1fr); } .C .mpanel .mtext { min-height: 0; } }
+  .C .mpanel h3 { font: 400 clamp(24px, 2.2vw, 30px)/1.1 var(--display); }   /* same as the value card titles: one h3 style on the page */
+  .C .mpanel p { margin-top: 20px; font-size: 16px; line-height: 1.42; letter-spacing: .012em; max-width: 34em; }
+  .C .mpanel .in { animation: mIn .7s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes mIn { from { opacity: 0; transform: translateY(14px); } }
+  .C .pn { display: flex; gap: 8px; }
+  .C .pn button { all: unset; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--dark); font: 400 18px/1 var(--display); transition: background-color .2s, color .2s; }
+  .C .pn button:hover { background: var(--dark); color: var(--light); }
+  .C .pn button:focus-visible { outline: 2px solid var(--dark); outline-offset: 3px; }
+  .C .pn button[disabled] { opacity: .3; pointer-events: none; }
+  @media (max-width: 760px) { .C .hsteps .name { display: none; } .C .hsteps li.on .name { display: block; } .C .mpanel { grid-template-columns: minmax(0, 1fr); } }
+  /* team: pixel-wash cards on dark */
+  .C .team .grid4 { margin-top: clamp(40px, 4vw, 56px); }
+  .C .pcard { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--dark); isolation: isolate; box-shadow: 0 0 0 rgba(0,0,0,0); transition: box-shadow .55s cubic-bezier(.65, 0, .25, 1); --wash: rgba(20, 20, 15, .72); }
+  /* headshots: a pixel portrait drawn on a canvas (see the script); hover only lifts the card */
+  .C .pcard .face { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .C .pcard:hover, .C .pcard:focus-visible { box-shadow: 0 22px 34px -14px rgba(0, 0, 0, .55), 0 8px 14px -8px rgba(0, 0, 0, .35); }
+  .C .pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .C .person h3 { margin-top: 18px; }
+  .C .person .meta { margin-top: 6px; }
+  .C .cta { text-align: center; padding: clamp(110px, 14vw, 180px) var(--pad); }
+  .C .cta p { font: 400 clamp(26px, 3.6vw, 46px)/1.1 var(--display); letter-spacing: -.005em; }
+  .C .cta .btn { margin-top: 36px; }
+</style>
+<main class="C" id="about">
+  <section class="band on-light intro-band" aria-labelledby="c0">
+    <h1 class="sec-head" id="c0"><span class="n" aria-hidden="true">[1]</span>About us</h1>
+    <div class="hero">
+      <div class="htext">
+        <p class="statement" data-copy="statement"></p>
+        <div class="copy" data-copy="body"></div>
+      </div>
+      <div class="hfield"><canvas id="hfield" aria-hidden="true"></canvas></div>
+    </div>
+  </section>
+  <section class="pin" aria-labelledby="c1">
+    <div class="stage">
+      <canvas class="gstage" aria-hidden="true"></canvas>
+      <h2 class="sec-head ghead" id="c1"><span class="n" aria-hidden="true">[2]</span>What we believe</h2>
+      <ol class="bstep" data-list="bstep-c" aria-hidden="true"></ol>
+      <ol class="sr" data-list="bsr-c"></ol>
+    </div>
+  </section>
+  <section class="band on-stone" aria-labelledby="c2">
+    <h2 class="sec-head" id="c2"><span class="n" aria-hidden="true">[3]</span>Our values</h2>
+    <div class="vcards" data-list="values-c"></div>
+  </section>
+  <section class="band on-light" aria-labelledby="c3">
+    <h2 class="sec-head" id="c3"><span class="n" aria-hidden="true">[4]</span>Where it started</h2>
+    <div class="copy origin after-head" data-copy="origin-rest"></div>
+    <div class="mile">
+      <canvas class="mcube" id="mcube" aria-hidden="true"></canvas>
+      <div class="mpanel"><div class="mtext" aria-live="polite"></div><div class="pn"><button type="button" data-d="-1" aria-label="Previous milestone">←</button><button type="button" data-d="1" aria-label="Next milestone">→</button></div></div>
+    </div>
+  </section>
+  <section class="band on-dark team" aria-labelledby="c4">
+    <h2 class="sec-head" id="c4"><span class="n" aria-hidden="true">[5]</span>Our team</h2>
+    <div class="copy after-head" data-copy="teamblurb"></div>
+    <ul class="grid4" data-list="team-c"></ul>
+    <p class="ph-note" style="margin-top:40px">Placeholder profiles: names, photos, titles and backgrounds to come.</p>
+  </section>
+  <section class="on-light cta" aria-label="Join us">
+    <p>Interested in joining the Clause team?</p>
+    <a class="btn" href="#opportunities">See our open roles <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<script>
+/* ---------------- [1] Hero pixel field ----------------
+   The dot-matrix used for the headshots, drawn in dark pixels on light: squares on a 6px grid, 1-4.4px and
+   .16-.76 opacity, bigger and darker where the field is brighter. A faint 2D copy of the footer cube's decision tree
+   (4 test levels, 16 leaves) is traced through it; 6-bit packets fall through the tests and darken their branch,
+   which fades over about a second. The field dissolves at its top and sides and stops flush with the section's
+   bottom edge (the last row is snapped to it). Ambient loop; paused off-screen; static under reduced motion. */
+{
+  const wrap = document.querySelector('.C .hfield'), cv = document.getElementById('hfield');
+  if (wrap && cv) {
+    const ctx = cv.getContext('2d'), G = 6, LV = 5, FEAT = 6;
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const segD = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy || 1; let t = ((x - a[0]) * dx + (y - a[1]) * dy) / l; t = Math.max(0, Math.min(1, t)); return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
+    let W = 0, H = 0, D = 1, cols = 0, rows = 0, ox = 0, oy = 0, all = [], root = null, mask, owner, edgeF, speed = 60, hr = 10;
+    function build(){
+      D = Math.min(2, devicePixelRatio || 1); W = wrap.clientWidth; H = wrap.clientHeight;
+      if (!W || !H) return false;
+      cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+      cols = Math.floor(W / G); rows = Math.floor(H / G); ox = (W - cols * G) / 2; oy = H - rows * G;
+      const fh = rows * G, elbow = Math.max(10, Math.min(24, fh * .045)), pad = Math.max(18, W * .05);
+      speed = fh * .24; hr = Math.max(9, Math.min(14, fh * .025));
+      const ys = [.1, .3, .5, .7].map(f => oy + f * fh).concat(H - G * 1.5);
+      all = [];
+      const mk = (l, x0, x1, par) => {
+        const n = { x: (x0 + x1) / 2, y: ys[l], par, kids: [], edge: 0, flash: 0 }; all.push(n);
+        if (l < LV - 1) { n.feat = (Math.random() * FEAT) | 0; n.kids = [mk(l + 1, x0, (x0 + x1) / 2, n), mk(l + 1, (x0 + x1) / 2, x1, n)]; }
+        return n;
+      };
+      root = mk(0, pad, W - pad, null);
+      for (const n of all) {
+        const p = n.par ? [[n.par.x, n.par.y], [n.par.x, n.par.y + elbow], [n.x, n.par.y + elbow], [n.x, n.y]] : [[n.x, oy], [n.x, n.y]];
+        const lens = []; let t = 0;
+        for (let k = 0; k < p.length - 1; k++) { const d = Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]); lens.push(d); t += d; }
+        n.path = { p, lens, t };
+      }
+      const fall = Math.max(40, Math.min(64, W * .08));
+      mask = new Float32Array(cols * rows); owner = new Int16Array(cols * rows).fill(-1); edgeF = new Float32Array(cols * rows);
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const x = ox + i * G + G / 2, y = oy + j * G + G / 2, idx = j * cols + i; let best = 1e9, bi = -1;
+        all.forEach((n, ni) => {
+          const p = n.path.p;
+          for (let k = 0; k < p.length - 1; k++) { const d = segD(x, y, p[k], p[k + 1]); if (d < best) { best = d; bi = ni; } }
+          const dn = Math.max(Math.abs(x - n.x), Math.abs(y - n.y)); if (dn < 5 && dn < best) { best = dn * .4; bi = ni; }
+        });
+        if (best < G * .75) { mask[idx] = 1 - best / (G * .75) * .5; owner[idx] = bi; }
+        edgeF[idx] = ss(0, fall, Math.min(x, W - x, y - oy) + Math.random() * 14 - 7);
+      }
+      return true;
+    }
+    const at = (path, d) => { let k = 0; while (k < path.lens.length - 1 && d > path.lens[k]) { d -= path.lens[k]; k++; }
+      const f = Math.min(1, d / path.lens[k]), a = path.p[k], b = path.p[k + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+    const base = (u, v, t) => .5 + .5 * Math.sin(u * 6 + v * 3.5 - t * .0005) * Math.cos(v * 4.5 - u * 1.8 + t * .00035);
+    const pk = [...Array(14)].map(() => ({ on: false, bits: [], node: null, d: 0 }));
+    let spawn = 0, last = performance.now(), vis = false, raf = 0, ready = build();
+    function draw(now, dt){
+      if (!ready) return;
+      const heads = [];
+      if (dt > 0) {
+        spawn -= dt;
+        if (spawn <= 0) { spawn = .5; const p = pk.find(p => !p.on); if (p) { p.bits = [...Array(FEAT)].map(() => Math.random() < .5 ? 1 : 0); p.on = true; p.node = root; p.d = 0; } }
+        const dec = Math.exp(-dt * 1.3), fl = Math.exp(-dt * 2.5);
+        for (const n of all) { n.edge *= dec; n.flash *= fl; }
+        for (const p of pk) {
+          if (!p.on) continue;
+          p.d += dt * speed; p.node.edge = 1;
+          if (p.d >= p.node.path.t) { const n = p.node; if (!n.kids.length) { n.flash = 1; p.on = false; continue; } p.d -= n.path.t; p.node = n.kids[p.bits[n.feat]]; }
+          heads.push(at(p.node.path, p.d));
+        }
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = '#2B2A22';
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const x = ox + i * G + G / 2, y = oy + j * G + G / 2, idx = j * cols + i;
+        let b = base(x / W, y / H, now) * .38;
+        const m = mask[idx];
+        if (m > 0) { const n = all[owner[idx]]; b = Math.max(b, .3 * m) + .1 * m + .4 * Math.max(n.edge, n.flash) * m; }
+        for (const h of heads) { const d = Math.hypot(x - h[0], y - h[1]); if (d < hr) b += .5 * (1 - d / hr); }
+        b = Math.min(1, b) * edgeF[idx]; if (b < .1) continue;
+        const s = Math.max(1, Math.round((1 + b * 3.4) * D));
+        ctx.globalAlpha = .16 + .6 * b;
+        ctx.fillRect(Math.round(x * D - s / 2), Math.round(y * D - s / 2), s, s);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; draw(now, dt); raf = vis ? requestAnimationFrame(loop) : 0; }
+    const hfieldIO = new IntersectionObserver(e => {
+      vis = e[0].isIntersecting;
+      if (RM) { draw(0, 0); return; }
+      if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    });
+    hfieldIO.observe(wrap);
+    const hfieldRO = new ResizeObserver(() => { ready = build(); if (RM || !vis) draw(RM ? 0 : performance.now(), 0); });
+    hfieldRO.observe(wrap);
+  }
+}
+
+/* ---------------- [3] Value-card accent squares: the lattice pixels' twinkle ----------------
+   Each dot keeps its size and fades in opacity only, with the Home process scene's curve:
+   tw = .5 + .5 sin(t w + phase), opacity scaled by (.16 + .42 tw^3) / .58, so between about 28% and 100% of the
+   dot's resting opacity; w is .6-2.4 rad/s per dot. Runs only while the cards are on screen; still under reduced motion. */
+addEventListener('DOMContentLoaded', () => {
+  const dq = [...document.querySelectorAll('.C .vcard .dq')].map(el => ({ el, o: +el.dataset.o, w: +el.dataset.w, p: +el.dataset.p }));
+  const host = document.querySelector('.C .vcards');
+  if (!dq.length || !host || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let on = false, id = 0;
+  const tick = now => {
+    const t = now / 1000;
+    for (const d of dq) { const tw = .5 + .5 * Math.sin(t * d.w + d.p); d.el.setAttribute('opacity', (d.o * (.16 + .42 * tw * tw * tw) / .58).toFixed(3)); }
+    id = on ? requestAnimationFrame(tick) : 0;
+  };
+  const vcardsIO = new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !id) id = requestAnimationFrame(tick); });
+  vcardsIO.observe(host);
+});
+</script>
+
+<style>
+  footer { position: relative; z-index: 1; background: var(--dark); color: var(--paper); padding: clamp(64px, 9vw, 110px) var(--pad) 40px; }
+  .ftop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; }
+  .ftop > div:first-child { display: flex; align-items: center; justify-content: center; height: 100%; }
+  #fcube { display: block; width: min(100%, 340px); aspect-ratio: 1; touch-action: none; cursor: grab; }
+  #fcube.dragging { cursor: grabbing; }
+  .fline { font: 400 clamp(30px, 3.3vw, 46px)/1.1 var(--display); letter-spacing: -.01em; max-width: 13em; }
+  .fcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(56px, 8vw, 104px); }
+  .fcols h3 { font: 500 12px/1.2 var(--body); letter-spacing: .08em; color: var(--accent); margin-bottom: 22px; }
+  .fcols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .fcols a, .fcols address { font-size: 15px; line-height: 1.4; font-style: normal; }
+  .fcols a:hover, .fbot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .fbot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--mid); font-size: 14px; color: var(--stone); }
+  .fbot nav { display: flex; gap: 24px; }
+  @media (max-width: 860px) { .ftop { grid-template-columns: 1fr; } #fcube { width: min(100%, 300px); } .fcols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .fcols { grid-template-columns: 1fr; } }
+</style>
+<footer>
+  <div class="ftop">
+    <div>
+      <canvas id="fcube" aria-label="A see-through cube with a decision tree working inside it. Drag to turn it."></canvas>
+    </div>
+    <div>
+      <p class="fline">Clear in reasoning. Simple in design. Reliable in use.</p>
+      <div class="fcols">
+        <div><h3>QUICK LINKS</h3><ul><li><a href="#ventures">Ventures</a></li><li><a href="#about">About Us</a></li><li><a href="#opportunities">Opportunities</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div><h3>CONTACT</h3><ul><li><a href="mailto:info@clause.tech">info@clause.tech</a></li><li><address>1530 - 320 Granville St<br>Vancouver, BC, V6C 1S9</address></li></ul></div>
+        <div><h3>SOCIALS</h3><ul><li><a href="https://www.linkedin.com/">LinkedIn ↗</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 Clause Technology Inc. All rights reserved.</span>
+    <nav aria-label="Legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------------- Copy (from Copy.md, # About Us) ---------------- */
+const BODY = [
+  'We aim to make innovation responsible, minimal, and practical. Each product we build is deeply informed by the domain it operates in, and architected to support long-term progress; designed to evolve responsibly as needs, regulations, or technologies shift.',
+  'Through close collaboration with academic partners, we ground our work in research, surface new questions, and build systems that are thoughtful in design, traceable in logic, and adaptable to the future.',
+  'Our measure of success is how much clarity and capability we bring to the people and systems who use what we build.'
+];
+const BELIEFS = [
+  'Simplicity is powerful.',
+  'Systems should be understandable, not just functional.',
+  'Compliance is a design principle, not a constraint.',
+  'Products must work in the real world, not just in concept.',
+  'Technology should support human judgment, not replace it.'
+];
+const VALUES = [
+  ['Curiosity', 'We approach complex systems with a desire to understand deeply. We value continuous learning, and we encourage contributions beyond job titles or silos.',
+    '<rect x="8" y="8" width="34" height="34"/><rect x="45" y="45" width="11" height="11" fill="currentColor" stroke="none"/>'],
+  ['Practical Innovation', 'We solve hard problems by building simple, effective tools. Innovation at Clause means usefulness over novelty, and critical thinking over convention.',
+    '<rect x="8" y="8" width="13" height="13"/><rect x="25.5" y="8" width="13" height="13"/><rect x="43" y="8" width="13" height="13"/><rect x="8" y="25.5" width="13" height="13"/><rect x="25.5" y="25.5" width="13" height="13" fill="currentColor" stroke="none"/><rect x="43" y="25.5" width="13" height="13"/><rect x="8" y="43" width="13" height="13"/><rect x="25.5" y="43" width="13" height="13"/><rect x="43" y="43" width="13" height="13"/>'],
+  ['Responsibility', 'We design with compliance and ethics in mind from day one. We take seriously the trust placed in our products, processes, and people.',
+    '<rect x="8" y="8" width="48" height="48"/><rect x="18" y="18" width="28" height="28"/><rect x="28" y="28" width="8" height="8" fill="currentColor" stroke="none"/>'],
+  ['Courage', 'We take principled risks, challenge assumptions, and make decisions with care.',
+    '<path d="M8 56H22V42H36V28H50V14"/><rect x="46" y="4" width="10" height="10" fill="currentColor" stroke="none"/>']
+];
+const ORIGIN = [
+  'Clause was founded after a pattern became hard to ignore. Across different domains — regulated industries, large-scale operations, research-to-practice environments — the systems people depended on shared a common flaw: they were difficult to follow, hard to verify, and not designed to be understood. Not because the underlying technology wasn’t capable, but because the logic behind how decisions were made, how processes worked, and how outcomes were produced was never made visible.',
+  'That lack of clarity creates a trust problem. When people can’t follow a system, they don’t trust it. When they don’t trust it, they find workarounds. The gap between what’s technically possible and what organizations actually use widens. Not because of technology, but because of structure.',
+  'Clause was built to close that gap: by designing systems where the logic is visible, the decisions are traceable, and the tools are reliable enough to depend on.'
+];
+const MILES = [
+  ['The beginning', 'Clause started with a single problem in maritime crime investigation: how do you make complex, multi-source vessel data traceable and actionable? Working as the technical arm alongside NCIS (Nautical Crime Investigation Services), Clause developed Wake, a vessel mapping platform that gives maritime authorities historical data on vessels and ownership networks, enabling them to uncover patterns, detect risks, and streamline investigations.'],
+  ['Generalizing the approach', 'What worked for maritime intelligence worked elsewhere. The structural problem, decisions scattered across data sources, systems that are difficult to follow and hard to trust, wasn’t unique to one sector. Clause was formed to apply that approach more broadly. NCIS spun out as an independent partner, and our venture studio model was born.'],
+  ['Building code compliance', 'Clause partnered in the building code domain to tackle a familiar problem: complex requirements that are slow, difficult to navigate, and hard to verify. The result is BCCA - a product that makes building code compliance simple through real-time permit checks and intelligent reporting, built for architects, developers, and cities.'],
+  ['Mineral exploration', 'Our most recent venture is in the mineral exploration space - a program management platform designed to bring structure and clarity to complex operational decisions including budget tracking, reporting, and program oversight.']
+];
+const TEAMBLURB = 'Clause brings together people from design, engineering, research, and industry. What we share is less a background than a way of working: carefully, collaboratively, and with a genuine interest in getting the structure right.';
+const HERO = [
+  'We build focused products for work where rules, clarity, and reliability matter.',
+  'Every product starts deep in its domain, is grounded in research with our academic partners, and is built to evolve as regulations and technologies shift.'
+];
+const BODY_OPTS = [
+  ['We aim to make innovation responsible, minimal, and practical. Each product is deeply informed by its domain and built to evolve as needs, regulations, or technologies shift. Working closely with academic partners, we ground our work in research and build systems that are traceable in logic and adaptable to the future. Our measure of success is the clarity and capability we bring to the people who use them.'],
+  ['At Clause, we build focused, credible products that address real operational pain points in environments where rules, clarity, and reliability matter. Every product starts deep in its domain, is grounded in research with our academic partners, and is built to evolve as regulations and technologies shift.', 'We measure success by one thing: how much clarity and capability we bring to the people who use what we build.']
+];
+const TEAM = Array.from({ length: 8 }, (_, i) => ({ name: 'Team member ' + String(i + 1).padStart(2, '0'), title: 'Title', bio: 'Two to three sentences of background: where they came from, what they work on at Clause, and the domain knowledge they bring.' }));
+
+/* ---------------- Render ---------------- */
+/* value card art, in a 300 x 240 box at the top of each card (same shapes as the small icons, scaled up and placed
+   as in the reference: Curiosity's square and Practical Innovation's grid run off the card's top and left edges,
+   Integrity sits centred, Courage's steps start at the card's left edge) */
+const VART = [
+  '<rect x="-40" y="-40" width="210" height="212"/><rect x="180" y="186" width="46" height="46" fill="currentColor" stroke="none"/>',
+  '<path d="M0 36H70V150H34V84H118V180H92V113H200"/><rect x="200" y="90" width="46" height="46" fill="currentColor" stroke="none"/>',
+  '<rect x="108" y="17" width="92" height="92"/><rect x="85" y="-6" width="138" height="138"/><rect x="62" y="-29" width="184" height="184"/><rect x="39" y="-52" width="230" height="230"/><rect x="16" y="-75" width="276" height="276"/><rect x="131" y="40" width="46" height="46" fill="currentColor" stroke="none"/>',
+  '<path d="M-60 232H36V158H109V87H182V60"/><rect x="159" y="14" width="46" height="46" fill="currentColor" stroke="none"/>'
+];
+const pad2 = i => String(i + 1).padStart(2, '0');
+const P = arr => arr.map(t => `<p>${t}</p>`).join('');
+const icon = d => `<svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${d}</svg>`;
+const SIL = ['..........', '..........', '....##....', '...####...', '...####...', '...####...', '....##....', '..........', '..######..', '.########.', '##########', '##########'];
+const shot = (op = .3) => `<div class="shot" aria-hidden="true"><svg viewBox="0 0 10 12" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"><g fill="#CDCBC1" opacity="${op}">${SIL.flatMap((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>` : '')).join('')}</g></svg></div>`;
+const li = `<a class="tlink" href="https://www.linkedin.com/">LinkedIn <span aria-hidden="true">↗</span></a>`;
+/* the one filled accent square in each value card's art (46 units, same size on every card) is drawn as the site's
+   dot-matrix: an 8 x 8 grid of square pixels (5.75 units, about 6px on screen), each 1-4.6 units and .35-1 opacity,
+   bigger and brighter toward the square's top-left; a fixed per-card pattern so it never changes between loads */
+const hash = n => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const dotSq = (art, ci) => art.replace(/<rect x="([-\d.]+)" y="([-\d.]+)" width="46" height="46" fill="currentColor" stroke="none"\/>/, (m, X, Y) => {
+  const N = 8, c = 46 / N; let out = '';
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const u = i / (N - 1), v = j / (N - 1);
+    const b = Math.min(1, .42 + .38 * (1 - (u + v) / 2) + .22 * hash(ci * 97 + j * N + i));
+    const s = 1 + b * 3.6, x = +X + i * c + (c - s) / 2, y = +Y + j * c + (c - s) / 2;
+    const k = ci * 97 + j * N + i, o = .35 + .65 * b;
+    out += `<rect class="dq" data-o="${o.toFixed(3)}" data-w="${(.6 + 1.8 * hash(k + 1000)).toFixed(3)}" data-p="${(6.283 * hash(k + 2000)).toFixed(3)}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" fill="currentColor" stroke="none" opacity="${o.toFixed(2)}"/>`;
+  }
+  return out;
+});
+const R = {
+  'bstep-c': BELIEFS.map((b, i, a) => `<li><span class="node"></span><span class="name">${pad2(i)}</span>${i < a.length - 1 ? '<span class="seg"><i></i></span>' : ''}</li>`).join(''),
+  'bsr-c': BELIEFS.map(b => `<li>${b}</li>`).join(''),
+  'values-c': VALUES.map(([h, p], i) => `<div class="vcard" tabindex="0"><canvas class="trail" aria-hidden="true"></canvas><svg class="vart" viewBox="0 0 300 240" preserveAspectRatio="${i === 2 ? 'xMidYMin' : 'xMinYMin'} meet" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">${dotSq(VART[i], i)}</svg><h3>${h}</h3><p>${p}</p></div>`).join(''),
+  'hsteps-c': MILES.map(([h], i) => `<li${i ? '' : ' class="on"'}><button type="button" data-i="${i}" ${i ? '' : 'aria-current="step"'}><span class="node"></span><span class="k">${pad2(i)} / 04</span><span class="name">${h}</span></button></li>`).join(''),
+  'team-c': TEAM.map(t => `<li class="person"><a class="pcard" href="https://www.linkedin.com/" aria-label="${t.name}, ${t.title}: LinkedIn"><canvas class="face" aria-hidden="true"></canvas></a><h3>${t.name}</h3><p class="meta">${t.title}</p><p class="bio">${t.bio}</p></li>`).join('')
+};
+const COPY = { statement: HERO[0], body: P([HERO[1]]), 'origin-rest': P([
+  'Clause was founded after a pattern became hard to ignore.',
+  'Across regulated industries, large-scale operations, and research-to-practice environments, the systems people relied on shared a common flaw: they were hard to follow and hard to verify. The technology itself was capable, but the logic behind how decisions were made and outcomes were produced was never made visible.',
+  'That opacity creates a trust problem. When people can’t follow a system, they don’t trust it, and when they don’t trust it, they build workarounds. The gap between what’s technically possible and what organizations actually use keeps widening, driven by structure rather than technology.',
+  'Clause was built to close that gap by designing systems where the logic is visible, decisions are traceable, and the tools are reliable enough to depend on.'
+]), teamblurb: P([TEAMBLURB]) };
+document.querySelectorAll('[data-list]').forEach(el => { el.innerHTML = R[el.dataset.list]; });
+document.querySelectorAll('[data-copy]').forEach(el => { el.innerHTML = COPY[el.dataset.copy]; });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- Nav mask (from the Ventures page; skips the see-through cards) ---------------- */
+const navmask = document.getElementById('navmask'), headerEl = document.querySelector('header');
+const C_LIGHT = '#F3F2EC', C_DARK = '#2B2A22';
+function sizeNavmask(){ const h = Math.ceil(headerEl.getBoundingClientRect().height); navmask.style.height = h + 'px'; document.documentElement.style.setProperty('--hdr', h + 'px'); }
+function hexToRgb(h){ if (h[0] !== '#') return h.match(/[\d.]+/g).slice(0, 3).map(Number); const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mixHex(a, b, t){ const pa = hexToRgb(a), pb = hexToRgb(b); return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(',')})`; }
+function sampleBg(){
+  const y = Math.max(1, navmask.getBoundingClientRect().height - 2);
+  let n = document.elementFromPoint(innerWidth / 2, y);
+  while (n && n !== document.documentElement) {
+    const see = n.closest('.pcard, .vcard'); if (see) { n = see.parentElement; continue; }
+    const c = getComputedStyle(n).backgroundColor;
+    if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
+    n = n.parentElement;
+  }
+  return getComputedStyle(document.body).backgroundColor;
+}
+function updateNavMask(){ navmask.style.background = sampleBg(); }
+const ssN = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function syncHeaderColor(){
+  const [r, g, b] = hexToRgb(getComputedStyle(navmask).backgroundColor);
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  headerEl.style.color = mixHex(C_LIGHT, C_DARK, ssN(0.3, 0.62, lum));
+  headerEl.dataset.bg = lum > 0.46 ? 'light' : 'dark';
+}
+const maskObs = new MutationObserver(syncHeaderColor); maskObs.observe(navmask, { attributes: true, attributeFilter: ['style'] });
+addEventListener('scroll', updateNavMask, { passive: true });
+addEventListener('resize', () => { sizeNavmask(); updateNavMask(); });
+sizeNavmask(); updateNavMask(); syncHeaderColor();
+
+const main = document.getElementById('about');
+const clamp01 = x => Math.min(1, Math.max(0, x));
+
+/* ---------------- C: pinned beliefs, scrubbed by scroll ----------------
+   The beliefs are set as ordinary text with even letter spacing; each letter has its own (invisible) box. The rows are still laid out on an invisible grid
+   measured from the heading, so the text keeps its rhythm. Within a belief, the letters rise into their cells from below, tilted, clipped by the cell,
+   clipped by its own box, one after another left to right (ref-1). Beliefs stack under each other with a blank row between; as rows are
+   added the whole grid pulls back so everything revealed so far fits, and by the end all five are on screen.
+   It is all driven by scroll position, so scrolling back plays it in reverse. */
+const pin = main.querySelector('.pin'), stage = pin.querySelector('.stage'), gcv = pin.querySelector('.gstage'), gcx = gcv.getContext('2d');
+const ghead = pin.querySelector('.ghead'), bsLis = [...pin.querySelectorAll('.bstep li')], bsSegs = bsLis.map(l => l.querySelector('.seg i')), bstep = pin.querySelector('.bstep');
+const CW = 0.62, CH = 1.24, BASE = 0.86, FSMAX = 72;   // cell width and height in ems; baseline from the cell top
+const ACC = '#F1FF57';
+let G = null, gdpr = 1;
+function layoutBeliefs(){
+  const w = gcv.clientWidth, h = gcv.clientHeight; gdpr = Math.min(devicePixelRatio || 1, 2);
+  gcv.width = Math.round(w * gdpr); gcv.height = Math.round(h * gdpr);
+  const narrow = innerWidth < 820, cs = getComputedStyle(stage);
+  const padL = parseFloat(cs.paddingLeft), hdr = parseFloat(cs.paddingTop);
+  const sr = bstep.getBoundingClientRect(), st = stage.getBoundingClientRect(), hr = ghead.getBoundingClientRect();
+  // the grid line the "[1] What we believe" heading sits on; every other line is a whole number of rows from it
+  // the first belief's letters start the standard heading-to-content gap below the heading (as under [3] Our values)
+  const headB = hr.bottom - st.top, GAP = Math.min(96, Math.max(48, innerWidth * .07)), top = Math.round(headB + GAP);
+  const bottom = narrow ? sr.top - st.top - 20 : h - 64;
+  const box = narrow
+    ? { x: padL, y: top, w: w - padL * 2, h: bottom - top }
+    : { x: sr.right - st.left + parseFloat(cs.columnGap), y: top, w: 0, h: bottom - top };
+  if (!narrow) box.w = w - box.x - padL;
+  // set the beliefs as ordinary proportional text: each letter gets its own measured width, so the gaps between
+  // letters are even. Widths are in ems, measured once at 100px; lines wrap at word boundaries at MAXW ems.
+  const MAXW = (narrow ? 14 : 30) * CW, TRACK = .01;
+  gcx.font = `400 100px ${getComputedStyle(document.body).getPropertyValue('--display')}`;
+  const wid = c => gcx.measureText(c).width / 100 + TRACK, SP = wid(' ');
+  const chars = [], rowsEnd = [], usedTo = []; let row = 0, used = 0;
+  BELIEFS.forEach((b, bi) => {
+    if (bi) row += 2;
+    let x = 0, n = 0;
+    for (const word of b.split(' ')) {
+      const ww = [...word].reduce((t, c) => t + wid(c), 0);
+      if (x && x + SP + ww > MAXW) { row++; x = 0; } else if (x) x += SP;
+      for (const c of word) { const w = wid(c); chars.push({ c, b: bi, i: n++, r: row, x, w }); x += w; }
+      used = Math.max(used, x);
+    }
+    rowsEnd.push(row + 1); usedTo.push(used);
+  });
+  BELIEFS.forEach((b, bi) => { const n = chars.filter(q => q.b === bi).length; chars.forEach(q => { if (q.b === bi) q.n = n; }); });
+  // on a phone five beliefs can't all fit at a readable size: the size stays put and the grid scrolls up instead
+  // rows count from the heading's line, with one empty row between the heading and the first belief
+  const fitFor = i => narrow ? Math.min(FSMAX, box.w / MAXW) : Math.min(FSMAX, box.w / usedTo[i], box.h / (rowsEnd[i] * CH));
+  // the first belief shows at its own size; the single pull-back as the second arrives goes straight to the size
+  // that fits all five, so there's no further zooming after that
+  const fit = rowsEnd.map((rows, i) => i === 0 ? fitFor(0) : fitFor(rowsEnd.length - 1));
+  // on a phone the beliefs move up by whole rows when they run out of room, so they stay on the grid
+  const shift = rowsEnd.map((rows, i) => Math.max(0, Math.ceil(rows - box.h / (fit[i] * CH) - 1e-6)));
+  G = { box, chars, rowsEnd, fit, shift, narrow, headB };
+}
+const ease = x => 1 - (1 - x) ** 3;
+const lerp = (a, b, t) => a + (b - a) * t;
+/* Scroll arrives in steps (a wheel notch can be 100px), so the scene doesn't draw the raw position: it eases a
+   shown position toward it every frame. Still fully scroll-driven and reversible, just without the jumps. */
+let pTarget = 0, pShown = 0, pRaf = 0, pLast = 0;
+function pinTarget(){ const r = pin.getBoundingClientRect(); return clamp01(-r.top / (r.height - innerHeight)); }
+function pinTick(now){
+  const dt = Math.min(64, now - (pLast || now)); pLast = now;
+  pShown += (pTarget - pShown) * (1 - Math.exp(-dt / 120));
+  if (Math.abs(pTarget - pShown) < 1e-4) pShown = pTarget;
+  drawPin(pShown);
+  pRaf = pShown !== pTarget ? requestAnimationFrame(pinTick) : 0;
+}
+function pinC(jump){
+  // self-heal: if the canvas was laid out while the page had no size (e.g. it loaded hidden or mid-resize), lay it out again
+  if (!G || gcv.width !== Math.round(gcv.clientWidth * Math.min(devicePixelRatio || 1, 2)) || !(G.fit[0] >= 4)) { if (!gcv.clientWidth) return; layoutBeliefs(); jump = true; }
+  pTarget = pinTarget();
+  if (jump || reduced) { pShown = pTarget; cancelAnimationFrame(pRaf); pRaf = 0; drawPin(pShown); return; }
+  if (!pRaf) { pLast = 0; pRaf = requestAnimationFrame(pinTick); }
+}
+function drawPin(p){
+  const NB = BELIEFS.length, seg = p * NB, k = Math.min(NB - 1, Math.floor(seg)), q = seg - k;
+  // each belief's stretch of scroll: pull back to make room (0–.4), letters arrive (.18–.85), hold (.85–1)
+  const zoom = k === 0 ? 1 : ssN(0, .4, q);
+  const fs = Math.exp(lerp(Math.log(G.fit[Math.max(0, k - 1)]), Math.log(G.fit[k]), zoom));   // even-feeling zoom
+  const shiftR = lerp(G.shift[Math.max(0, k - 1)], G.shift[k], zoom);
+  const reveal = clamp01((q - .18) / .67);
+  if (!(fs >= 4)) return;
+  const cw = fs * CW, ch = fs * CH, d = gdpr;
+  // the first belief starts one empty row below the heading's line; the grid's lines are drawn from there,
+  // so the heading always sits in a row (the grid scales about that line as it pulls back)
+  // place the first row so the tops of its capital letters sit exactly on box.y
+  const capOff = ch * BASE * .92 - fs * .7;
+  const ox = G.box.x, oy = G.box.y - capOff - ch * shiftR;
+  const W = gcv.width, H = gcv.height;
+  gcx.setTransform(d, 0, 0, d, 0, 0); gcx.clearRect(0, 0, W, H);
+  const sw = gcv.clientWidth, sh = gcv.clientHeight;
+  // letters
+  gcx.font = `400 ${fs}px ${getComputedStyle(document.body).getPropertyValue('--display')}`;
+  gcx.textAlign = 'center'; gcx.textBaseline = 'alphabetic'; gcx.fillStyle = ACC;
+  const K = 5;
+  // letters never cross above the heading's line (on a phone, earlier beliefs move up out of view there)
+  gcx.save(); gcx.beginPath(); gcx.rect(0, G.headB + 4, sw, sh); gcx.clip();
+  for (const ch_ of G.chars) {
+    if (ch_.b > k) break;
+    let e = 1;
+    if (ch_.b === k) { e = ease(clamp01((reveal * (ch_.n + K) - ch_.i) / K)); if (k === 0 && p <= 0) e = 0; }
+    if (e <= 0) continue;
+    const lw = ch_.w * fs, cx0 = ox + ch_.x * fs, cy0 = oy + ch_.r * ch;
+    if (e >= 1 || reduced) { if (reduced && e < .5) continue; gcx.fillText(ch_.c, cx0 + lw / 2, cy0 + ch * BASE * .92); continue; }
+    gcx.save();
+    gcx.beginPath(); gcx.rect(cx0, cy0, lw, ch); gcx.clip();
+    gcx.translate(cx0 + lw / 2, cy0 + ch * BASE * .92 + (1 - e) * ch * .95);
+    gcx.rotate((1 - e) * 0.32);
+    gcx.fillText(ch_.c, 0, 0);
+    gcx.restore();
+  }
+  gcx.restore();
+  // stepper
+  bsLis.forEach((l, i) => { l.classList.toggle('on', i === k); l.classList.toggle('done', i < k); });
+  bsSegs.forEach((f, i) => { if (f) f.style.height = (i < k ? 100 : i === k ? clamp01(q) * 100 : 0).toFixed(1) + '%'; });
+}
+function sizePin(){ layoutBeliefs(); pinC(true); }
+/* Update on every scroll while the scene is on screen. (This used to wait for an IntersectionObserver to say the scene
+   was visible; when scrolling fast in and out, its batched reports could leave it thinking the scene was off screen,
+   so nothing drew. Measuring on each scroll is cheap and can't go stale.) */
+const pinOnScreen = () => { const r = pin.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+addEventListener('scroll', () => { if (pinOnScreen()) pinC(); }, { passive: true });
+addEventListener('resize', sizePin);
+const pinRO = new ResizeObserver(() => { if (gcv.clientWidth) sizePin(); });
+pinRO.observe(stage);
+sizePin();
+(document.fonts ? document.fonts.load('400 72px Urbanist').then(() => document.fonts.ready) : Promise.resolve()).then(sizePin);
+
+/* ---------------- C: shared art height and title height for the value cards ----------------
+   All cards get the same art height and the same title height, so every title starts on one line across the row and
+   every body starts on another. The art height is what's left after the tallest title, the tallest body, the bottom
+   padding and the 36px gap, so the art is the same scale everywhere and never reaches a title. */
+const vgrid = main.querySelector('.vcards');
+function sizeArt(){
+  const cards = [...vgrid.querySelectorAll('.vcard')]; if (!cards.length || !cards[0].clientHeight) return;
+  const hs = cards.map(c => c.querySelector('h3'));
+  hs.forEach(h => { h.style.minHeight = ''; });
+  let titleH = 0, bodyH = 0;
+  cards.forEach((c, i) => {
+    const h = hs[i].getBoundingClientRect(), ps = c.querySelectorAll('p'), last = ps[ps.length - 1].getBoundingClientRect();
+    titleH = Math.max(titleH, h.height); bodyH = Math.max(bodyH, last.bottom - h.bottom);
+  });
+  hs.forEach(h => { h.style.minHeight = Math.ceil(titleH) + 'px'; });
+  const c0 = cards[0], room = c0.getBoundingClientRect().height - parseFloat(getComputedStyle(c0).paddingBottom) - 36 - Math.ceil(titleH) - Math.ceil(bodyH);
+  vgrid.style.setProperty('--art-h', Math.max(0, Math.floor(room)) + 'px');
+}
+const artRO = new ResizeObserver(sizeArt); artRO.observe(vgrid);
+if (document.fonts) document.fonts.ready.then(sizeArt);
+sizeArt();
+
+/* ---------------- C: pixel trail on the value cards ---------------- */
+for (const card of main.querySelectorAll('.vcard')) {
+  const cv = card.querySelector('.trail'), cx = cv.getContext('2d'); let pts = [], raf = 0, last = '';
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); cv._d = d; };
+  const draw = () => {
+    const now = performance.now(), d = cv._d || 1; pts = pts.filter(q => now - q.t < 600);
+    cx.clearRect(0, 0, cv.width, cv.height);
+    pts.forEach((q, i) => { const age = (now - q.t) / 600, rank = pts.length - 1 - i, s = Math.max(4, 7 - rank * .5) * d;
+      cx.globalAlpha = 1 - age; cx.fillStyle = '#F1FF57'; cx.fillRect(Math.round(q.x * d + (14 * d - s) / 2), Math.round(q.y * d + (14 * d - s) / 2), Math.round(s), Math.round(s)); });
+    cx.globalAlpha = 1; raf = pts.length ? requestAnimationFrame(draw) : 0;
+  };
+  card.addEventListener('pointerenter', size);
+  card.addEventListener('pointermove', e => {
+    if (reduced || e.pointerType === 'touch') return;
+    const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / 14) * 14, y = Math.floor((e.clientY - r.top) / 14) * 14, key = x + ',' + y;
+    if (key === last) return; last = key;
+    pts.push({ x, y, t: performance.now() }); if (pts.length > 7) pts.shift();
+    if (!raf) raf = requestAnimationFrame(draw);
+  });
+}
+
+/* ---------------- C: milestones ----------------
+   One milestone at a time. Back and forward wrap around (the cube has four sides, one per milestone) and tell the
+   cube to turn a quarter turn the same way. */
+const mtext = main.querySelector('.mtext'), pn = [...main.querySelectorAll('.pn button')];
+let mi = 0;
+function setM(i, dir){
+  mi = (i + MILES.length) % MILES.length;
+  mtext.innerHTML = `<div class="in"><span class="k">${pad2(mi)} / ${pad2(MILES.length - 1)}</span><h3>${MILES[mi][0]}</h3><p>${MILES[mi][1]}</p></div>`;
+  if (dir) dispatchEvent(new CustomEvent('mcube', { detail: { dir, i: mi } }));
+}
+pn.forEach(b => b.addEventListener('click', () => setM(mi + +b.dataset.d, +b.dataset.d)));
+setM(0);
+
+/* ---------------- C: team headshots as pixel portraits ----------------
+   Each headshot is drawn as a grid of small light squares on the dark card, in the pixel size of the Home page's
+   "Research & Validate" step: brighter areas get bigger, brighter squares (about 1 to 4.6px on a 6px grid).
+   Portraits are stored as a 64 x 80 brightness map (0-255, base64), with the background already removed.
+   Only the first is a real (example) photo; the others are drawn from a generic placeholder figure. */
+const PGW = 64, PGH = 80;
+const FACE1 = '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///dwIp1VltgXV5SXHBsg4rE0mAfDhZIJBUZXyUoHnrJ0tCGTBo4KQAAAACfrZZZHjMdLh0fEUNyYxANezIdFhANDQ0NDQ0NDQ0NDQ0NDRgjJygQGxEPLm0fEF80RDlEqt3cikQ1P0gMAAAAo8WqVzIqHigdGhNJfy8NDUkZDQ0NDQ0NDxMoNUBQSk1IQDYdGg8bDSIiDTxVZRctanInJFS8vZQsDQ0ROlMVAHrSq4hGLjMlJREUPYoeDTIeVI+g2ff/////////////////////t0InLhM1T2JBHWx2aBgXisZpDQ0NDQ0YSROXzaZjSy4+GjANDmNlExBxFGz+////////////9t7R09Xh//////N3LysaS2tbPENXn3RaDzyhtmQXDQ0PDR4bs7iMdzhRJzIdDRKVNRAzewUqUVRPTCweEw0NDQ0NDQ0NERAPKTlTLjgpEWaDV31hXI+RphcXaK15VCYpXScSBJ61rH15WjIzHQ0efCwSW2IEDA0TFhQRDg0NDQ0NDQ0RHREOFSImJhk8NhFAZ1mTWHqDuZF8DVC+bi0jM2itMAB3hcawpWc8IA0NJFAaI20iAjZIWmOCi4WKmr3E3v///////8enhGEyJD0WOHc+lmSEebCas2Ypm3EvDSBBe5AFMp7Eu65tJw0NDSosICVQAgBB+v/////////////////////////CRSlJGzaCQK18jr1NqYiUXKeNURkNEpAeBUWunM2fLg0NDRA3JTogJAAAKoOxsa6tpoZuYVc4NBITDw8mSoKtmigvTj0pYi92xou5hmmpjZKPr4UyDQ0sLgA=';
+const fromB64 = b => { const s = atob(b), a = new Float32Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) / 255; return a; };
+function placeholderFace(seed){
+  let s = seed * 7919 + 13; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const a = new Float32Array(PGW * PGH), cl = v => Math.min(1, Math.max(0, v));
+  const cx = 32 + (r() - .5) * 3, cy = 30 + (r() - .5) * 2, hw = 11 + r() * 2.5, hh = 14 + r() * 2;
+  const longHair = r() < .5, hairUp = 2 + r() * 3, shW = 23 + r() * 5, sy = 57;
+  for (let y = 0; y < PGH; y++) for (let x = 0; x < PGW; x++) {
+    const px = x + .5, py = y + .5, dx = (px - cx) / hw, dy = (py - cy) / hh, d = dx * dx + dy * dy;
+    let v = 0;
+    if (py > sy) { const sx = (px - cx) / (shW + (py - sy) * .6); if (Math.abs(sx) < 1) v = .3 + .22 * (1 - Math.abs(sx)); }
+    const hx = (px - cx) / (hw + 2.5), hy = (py - (cy - hairUp * .5)) / (hh + hairUp);
+    if (hx * hx + hy * hy < 1 || (longHair && Math.abs(px - cx) < hw + 3 && py > cy && py < cy + hh + 14)) v = .1;
+    if (py > cy + hh * .7 && py < sy + 2 && Math.abs(px - cx) < hw * .45) v = .48;
+    if (d < 1) {
+      v = cl(.5 + .35 * (1 - d) - .12 * dx);
+    }
+    a[y * PGW + x] = v;
+  }
+  return a;
+}
+const portraits = TEAM.map((t, i) => i === 0 ? fromB64(FACE1) : placeholderFace(i));
+const PSTEP = 6;
+function drawPortrait(cv, g){
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2), cx = cv.getContext('2d');
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+  const cols = Math.floor(w / PSTEP), rows = Math.floor(h / PSTEP), ox = (w - cols * PSTEP) / 2, oy = (h - rows * PSTEP) / 2;
+  const snap = v => Math.round(v * dpr) / dpr;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const v = g[Math.min(PGH - 1, Math.floor((y + .5) / rows * PGH)) * PGW + Math.min(PGW - 1, Math.floor((x + .5) / cols * PGW))];
+    if (v < .03) continue;
+    const sz = 1 + 3.6 * v, x0 = snap(ox + (x + .5) * PSTEP - sz / 2), y0 = snap(oy + (y + .5) * PSTEP - sz / 2), x1 = snap(ox + (x + .5) * PSTEP + sz / 2), y1 = snap(oy + (y + .5) * PSTEP + sz / 2);
+    cx.fillStyle = `rgba(243, 242, 236, ${(.35 + .65 * v).toFixed(3)})`; cx.fillRect(x0, y0, Math.max(1 / dpr, x1 - x0), Math.max(1 / dpr, y1 - y0));
+  }
+}
+const faceCvs = [...main.querySelectorAll('.pcard .face')];
+const faceRO = new ResizeObserver(en => en.forEach(e => { const i = faceCvs.indexOf(e.target); if (i > -1) drawPortrait(e.target, portraits[i]); }));
+faceCvs.forEach(c => faceRO.observe(c));
+
+}
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+/* Footer cube only: the decision tree (makeTree, glyph and line materials) copied from the home page's hero module. */
+const CFG = { spinSpeed: 0.11, tilt: 0.42, digitColor: [0.85, 0.845, 0.80] };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CHARS = '0123456789.<>=?:-+x#y[]|';
+const CH = {}; [...CHARS].forEach((c, i) => { CH[c] = i; });
+function makeAtlas(){
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '400 50px "SF Mono", Menlo, Consolas, "Courier New", monospace';
+  [...CHARS].forEach((ch, i) => g.fillText(ch, (i % 8) * 64 + 32, Math.floor(i / 8) * 64 + 35));
+  const t = new THREE.CanvasTexture(c);
+  t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4;
+  return t;
+}
+const uCamDist = { value: 7 };
+const glyphMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uAtlas: { value: makeAtlas() }, uScale: { value: 500 }, uCamDist, uColor: { value: new THREE.Vector3(...CFG.digitColor) } },
+  vertexShader: `
+    attribute float aAlpha; attribute float aChar; attribute float aSize;
+    uniform float uScale; uniform float uCamDist; varying float vA; varying float vC;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float depth = max(-mv.z, 0.02);
+      gl_PointSize = min(aSize * uScale / depth, 160.0);
+      float fog = 1.0 - smoothstep(uCamDist - 1.1, uCamDist + 1.4, depth) * 0.8;
+      vA = aAlpha * fog * smoothstep(0.04, 0.18, depth); vC = aChar;
+      if (vA < 0.004) gl_PointSize = 0.0;
+    }`,
+  fragmentShader: `
+    uniform sampler2D uAtlas; uniform vec3 uColor; varying float vA; varying float vC;
+    void main(){
+      vec2 pc = mix(vec2(0.04), vec2(0.96), gl_PointCoord);
+      float col = mod(vC, 8.0), row = floor(vC / 8.0 + 0.001);
+      vec2 uv = vec2((col + pc.x) / 8.0, 1.0 - (row + pc.y) / 4.0);
+      float a = texture2D(uAtlas, uv).a * vA;
+      if (a < 0.01) discard;
+      gl_FragColor = vec4(uColor * a, a);
+    }`,
+});
+const lineMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uCamDist, uColor: { value: new THREE.Vector3(0.62, 0.60, 0.54) }, uLitColor: { value: new THREE.Vector3(0.8796, 1.0, 0.0953) } },
+  vertexShader: `
+    attribute float aAlpha; attribute float aMix; uniform float uCamDist; varying float vA; varying float vMix;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mv;
+      vA = aAlpha * (1.0 - smoothstep(uCamDist - 1.1, uCamDist + 1.4, -mv.z) * 0.8);
+      vMix = aMix;
+    }`,
+  fragmentShader: `uniform vec3 uColor; uniform vec3 uLitColor; varying float vA; varying float vMix; void main(){ vec3 col = mix(uColor, uLitColor, vMix); gl_FragColor = vec4(col * vA, vA); }`,
+});
+
+class Glyphs {
+  constructor(n, parent, mat = glyphMat){
+    this.n = n; this.pos = new Float32Array(n * 3); this.a = new Float32Array(n);
+    this.c = new Float32Array(n); this.s = new Float32Array(n).fill(0.06);
+    const g = this.geo = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aAlpha', new THREE.BufferAttribute(this.a, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aChar', new THREE.BufferAttribute(this.c, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aSize', new THREE.BufferAttribute(this.s, 1).setUsage(THREE.DynamicDrawUsage));
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 3);
+    const o = new THREE.Points(g, mat); o.frustumCulled = false; parent.add(o);
+  }
+  set(i, x, y, z, a, c, s){
+    const p = this.pos; p[i*3] = x; p[i*3+1] = y; p[i*3+2] = z; this.a[i] = a;
+    if (c !== undefined) this.c[i] = c; if (s !== undefined) this.s[i] = s;
+  }
+  hideFrom(i){ for (; i < this.n; i++) this.a[i] = 0; }
+  commit(){ for (const k in this.geo.attributes) this.geo.attributes[k].needsUpdate = true; }
+}
+class Lines {
+  constructor(n, parent, mat = lineMat){
+    this.n = n; this.pos = new Float32Array(n * 6); this.a = new Float32Array(n * 2); this.m = new Float32Array(n * 2);
+    const g = this.geo = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aAlpha', new THREE.BufferAttribute(this.a, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aMix', new THREE.BufferAttribute(this.m, 1).setUsage(THREE.DynamicDrawUsage));
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 3);
+    const o = new THREE.LineSegments(g, mat); o.frustumCulled = false; parent.add(o);
+  }
+  seg(i, a, b, al, al2, mix = 0){
+    const p = this.pos, o = i * 6;
+    p[o] = a.x; p[o+1] = a.y; p[o+2] = a.z; p[o+3] = b.x; p[o+4] = b.y; p[o+5] = b.z;
+    this.a[i*2] = al; this.a[i*2+1] = al2 === undefined ? al : al2;
+    this.m[i*2] = mix; this.m[i*2+1] = mix;
+  }
+  hideFrom(i){ for (; i < this.n; i++) { this.a[i*2] = 0; this.a[i*2+1] = 0; } }
+  commit(){ this.geo.attributes.position.needsUpdate = true; this.geo.attributes.aAlpha.needsUpdate = true; this.geo.attributes.aMix.needsUpdate = true; }
+}
+const camRight = new THREE.Vector3(1, 0, 0);
+function text(G, i, str, x, y, z, a, s){
+  const w = s * 0.6, n = str.length;
+  for (let k = 0; k < n; k++) {
+    const o = (k - (n - 1) / 2) * w, ch = str[k];
+    G.set(i + k, x + camRight.x * o, y + camRight.y * o, z + camRight.z * o, ch === ' ' ? 0 : a, CH[ch] ?? 0, s);
+  }
+  return i + n;
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const ss = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+
+/* Decision tree: bit-vectors fall through a 3D tree of tests and land in counting leaves */
+function makeTree(gm = glyphMat, lm = lineMat){
+  const grp = new THREE.Group();
+  const ys = [0.7, 0.36, 0.02, -0.32, -0.62];
+  const spread = [null, [0.46, 0], [0, 0.42], [0.24, 0], [0, 0.2]];
+  const all = [], leaves = [], internals = [];
+  function build(lvl, x, z, parent){
+    const nd = { lvl, p: V(x, ys[lvl], z), parent, kids: [], glow: 0, edge: 0, flash: 0 };
+    all.push(nd);
+    if (lvl < 4) {
+      nd.feat = (Math.random() * 6) | 0; nd.label = `x${nd.feat}=1?`; internals.push(nd);
+      const [dx, dz] = spread[lvl + 1];
+      nd.kids = [build(lvl + 1, x - dx, z - dz, nd), build(lvl + 1, x + dx, z + dz, nd)];
+    } else { nd.cls = leaves.length % 3 === 1 ? 0 : (Math.random() < 0.5 ? 1 : 0); nd.count = 0; leaves.push(nd); }
+    return nd;
+  }
+  const root = build(0, 0, 0, null);
+  for (const nd of all) {
+    const pts = nd.parent
+      ? (() => { const a = nd.parent.p, my = a.y - 0.11; return [a.clone(), V(a.x, my, a.z), V(nd.p.x, my, nd.p.z), nd.p.clone()]; })()
+      : [V(0, 0.97, 0), nd.p.clone()];
+    const lens = []; let total = 0;
+    for (let k = 0; k < pts.length - 1; k++) { const l = pts[k].distanceTo(pts[k + 1]); lens.push(l); total += l; }
+    nd.path = { pts, lens, total };
+  }
+  const at = (path, d, out) => {
+    let k = 0; while (k < path.lens.length - 1 && d > path.lens[k]) { d -= path.lens[k]; k++; }
+    return out.copy(path.pts[k]).lerp(path.pts[k + 1], Math.min(1, d / path.lens[k]));
+  };
+  const NP = 28, FEAT = 6;
+  const packets = [...Array(NP)].map(() => ({ on: false, bits: new Uint8Array(FEAT), node: root, d: 0, str: '' }));
+  let spawnT = 0, total = 0;
+  const G = new Glyphs(internals.length * 5 + leaves.length * 7 + NP * FEAT, grp, gm);
+  const L = new Lines(all.length * 3 + leaves.length, grp, lm);
+  const _p = V(0, 0, 0), _q = V(0, 0, 0);
+  function update(t, dt){
+    spawnT -= dt;
+    if (spawnT <= 0) {
+      spawnT = 0.3;
+      const pk = packets.find(p => !p.on);
+      if (pk) { for (let k = 0; k < FEAT; k++) pk.bits[k] = Math.random() < 0.5 ? 1 : 0; pk.str = pk.bits.join(''); pk.on = true; pk.node = root; pk.d = 0; }
+    }
+    const decay = Math.exp(-dt * 1.6);
+    for (const nd of all) { nd.glow *= decay; nd.edge *= decay; nd.flash *= Math.exp(-dt * 2.5); }
+    let gi = 0;
+    for (const pk of packets) {
+      if (!pk.on) continue;
+      pk.d += dt * 0.6; pk.node.edge = 1;
+      if (pk.d >= pk.node.path.total) {
+        const nd = pk.node; nd.glow = 1;
+        if (!nd.kids.length) {
+          nd.count++; nd.flash = 1; pk.on = false;
+          if (++total > 1600) { total = 0; leaves.forEach(l => { l.count = 0; }); }
+          continue;
+        }
+        pk.d -= nd.path.total; pk.node = nd.kids[pk.bits[nd.feat]];
+      }
+      at(pk.node.path, pk.d, _p);
+      gi = text(G, gi, pk.str, _p.x, _p.y, _p.z, 0.95, 0.06);
+    }
+    for (const nd of internals) gi = text(G, gi, nd.label, nd.p.x, nd.p.y + 0.05, nd.p.z, 0.5 + 0.5 * nd.glow, 0.062);
+    for (const lf of leaves) {
+      gi = text(G, gi, `y=${lf.cls}`, lf.p.x, lf.p.y - 0.03, lf.p.z, 0.6 + 0.4 * lf.flash, 0.07);
+      gi = text(G, gi, String(lf.count).padStart(3, ' ').slice(-3) + ' ', lf.p.x, lf.p.y - 0.1, lf.p.z, 0.5, 0.054);
+    }
+    G.hideFrom(gi); G.commit();
+    let li = 0;
+    for (const nd of all) {
+      const pts = nd.path.pts, a = 0.2 + 0.7 * nd.edge;
+      for (let k = 0; k < pts.length - 1; k++) L.seg(li++, pts[k], pts[k + 1], a, undefined, nd.edge);
+    }
+    for (const lf of leaves) {
+      _q.set(lf.p.x, lf.p.y - 0.15, lf.p.z); _p.set(lf.p.x, _q.y - Math.min(0.2, lf.count * 0.0025), lf.p.z);
+      L.seg(li++, _q, _p, 0.55, 0.15);
+    }
+    L.hideFrom(li); L.commit();
+  }
+  return { grp, update };
+}
+const AX_X = V(1, 0, 0), AX_Y = V(0, 1, 0);
+
+/* ---------------------------------------------------------------
+/* ---------------------------------------------------------------
+   Footer cube: the same box, its sides see-through, so the decision tree
+   shows all the time. No hover effect; drag to turn it.
+---------------------------------------------------------------- */
+/* ---------------------------------------------------------------
+   [4] Where it started: the footer's box (no tree inside), drawn in dark lines on the light band. Its four sides
+   pop off outward when the section comes into view and settle back when it leaves; the milestone arrows turn it a
+   quarter turn so the next side faces you. Closed it is a solid dark box; opening, the panels fade to wireframe (back edges faded) to reveal a spinning chartreuse core. Draws only while moving.
+---------------------------------------------------------------- */
+{
+  const mc = document.getElementById('mcube');
+  if (mc) {
+    const mr = new THREE.WebGLRenderer({ canvas: mc, antialias: true, alpha: true });
+    mr.setClearColor(0x000000, 0);
+    const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+    cam.position.set(0, 2.2, 8.4); cam.lookAt(0, -0.05, 0);
+    const scene = new THREE.Scene(), box = new THREE.Group(); scene.add(box);
+    // wireframe: the panels are invisible but still hide what's behind them, so each edge is drawn twice: faintly
+    // everywhere, and solid only where nothing is in front of it. Back edges therefore read as faded lines.
+    const faceMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x2B2A22, transparent: true, opacity: 0 });
+    const faintMat = new THREE.LineBasicMaterial({ color: 0x2B2A22, transparent: true, opacity: 0, depthTest: false, depthWrite: false });
+    // "open the black box": closed, every panel is solid olive-black with light edges, an opaque system you can't see into.
+    // As the sides pop off, that fill and those edges fade away, leaving the wireframe and the chartreuse core inside.
+    const shellMat = new THREE.MeshBasicMaterial({ color: 0x2B2A22, transparent: true, opacity: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const shellEdgeMat = new THREE.LineBasicMaterial({ color: 0xCDCBC1, transparent: true, opacity: 1 });
+    const plane = new THREE.PlaneGeometry(2, 2), planeE = new THREE.EdgesGeometry(plane);
+    const panel = () => {
+      const g = new THREE.Group(), f = new THREE.Mesh(plane, faceMat), lf = new THREE.LineSegments(planeE, faintMat), ls = new THREE.LineSegments(planeE, lineMat);
+      const sf = new THREE.Mesh(plane, shellMat), se = new THREE.LineSegments(planeE, shellEdgeMat);
+      lf.renderOrder = -2; f.renderOrder = 0; sf.renderOrder = 1; se.renderOrder = 2; ls.renderOrder = 3; g.add(f, lf, sf, se, ls); return g;
+    };
+    // the chartreuse core, sitting still at the centre while the sides pop off around it
+    // no outline: each face gets its own shade of the accent so the cube still reads as solid
+    // (box face order: +x, -x, top, bottom, front, back)
+    const coreG = new THREE.BoxGeometry(0.72, 0.72, 0.72);
+    const coreMats = [0xD9E83A, 0xD9E83A, 0xF6FF8F, 0xC4D22C, 0xF1FF57, 0xE3F23A].map(c => new THREE.MeshBasicMaterial({ color: c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+    const core = new THREE.Mesh(coreG, coreMats);
+    // it turns slowly on its own, like the footer cube: tilted forward, spinning about its tilted vertical axis
+    const coreTilt = new THREE.Group(), coreSpin = new THREE.Group();
+    coreTilt.rotation.x = 0.42; coreTilt.add(coreSpin); coreSpin.rotation.y = 0.6;
+    // drawn order: faint edges, then the core and its outline (so it covers the faint edges behind it and always shows
+    // whole through the open sides), then the invisible panels, then the solid edges, hidden wherever a panel or the core
+    // is in front of them
+    core.renderOrder = -1; coreSpin.add(core); scene.add(coreTilt);
+    // four sides: milestone k sits on the side at angle k * 90deg, so turning the box by -90deg brings the next one round
+    const sides = [0, 1, 2, 3].map(k => {
+      const a = k * Math.PI / 2, g = panel();
+      g.rotation.y = a; g.userData.n = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
+      box.add(g); return g;
+    });
+    for (const y of [1, -1]) { const g = panel(); g.rotation.x = -Math.PI / 2; g.position.y = y; box.add(g); }
+    const BASE = -0.38, POP = 0.62;
+    let pop = 0, popTo = 0, yaw = 0, yawFrom = 0, yawTo = 0, turnT = 1, active = 0, raf = 0, last = 0;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+    function place(){
+      const e = ease(pop);
+      // the shell clears over the middle of the pop, so the panels are visibly moving apart before you see inside
+      const shut = 1 - Math.min(1, Math.max(0, (e - .12) / .6));
+      shellMat.opacity = shut; shellEdgeMat.opacity = shut; shellMat.depthWrite = shut > .5;
+      lineMat.opacity = 1 - shut; faintMat.opacity = .28 * (1 - shut);
+      sides.forEach(g => { g.position.copy(g.userData.n).multiplyScalar(1 + POP * e); });
+      box.rotation.y = BASE + yaw;
+    }
+    let vis = false;
+    function frame(now){
+      const dt = Math.min(50, now - (last || now)); last = now;
+      coreSpin.rotation.y += (reduceMotion ? 0.02 : 0.11) * dt / 1000;   // same speeds as the footer cube
+      if (pop !== popTo) pop = popTo > pop ? Math.min(popTo, pop + dt / 1500) : Math.max(popTo, pop - dt / 900);
+      if (turnT < 1) { turnT = Math.min(1, turnT + dt / 950); yaw = yawFrom + (yawTo - yawFrom) * ease(turnT); }
+      place(); mr.render(scene, cam);
+      raf = (vis || pop !== popTo || turnT < 1) ? requestAnimationFrame(frame) : 0;   // keeps running while on screen, for the core's spin
+    }
+    const kick = () => { if (reduceMotion) { pop = popTo; turnT = 1; yaw = yawTo; } if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+    function msize(){ const w = mc.clientWidth; if (!w) return; mr.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); mr.setSize(w, w, false); place(); mr.render(scene, cam); }
+    new ResizeObserver(msize).observe(mc); msize();
+    // pop once half the cube is on screen; put back together once it has gone off screen completely
+    new IntersectionObserver(es => { for (const e of es) { vis = e.isIntersecting; if (e.intersectionRatio >= .5) popTo = 1; else if (!e.isIntersecting) popTo = 0; } kick(); }, { threshold: [0, .5] }).observe(mc);
+    addEventListener('mcube', e => {
+      const { dir, i } = e.detail; active = i;
+      yawFrom = yaw; yawTo = yawTo - dir * Math.PI / 2; turnT = 0; kick();
+    });
+  }
+}
+
+{
+  const fc = document.getElementById('fcube');
+  const fr = new THREE.WebGLRenderer({ canvas: fc, antialias: true, alpha: true });
+  fr.setClearColor(0x000000, 0);
+  const fcam = new THREE.PerspectiveCamera(30, 1, 0.1, 50); fcam.position.set(0, 0, 7.2);
+  const fscene = new THREE.Scene();
+  const fTilt = new THREE.Group(); fscene.add(fTilt);
+  const fSpin = new THREE.Group(); fTilt.add(fSpin);
+  // faint glass faces and crisp edges
+  fSpin.add(new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.035, side: THREE.DoubleSide, depthWrite: false })));
+  fSpin.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2, 2, 2)), new THREE.LineBasicMaterial({ color: 0xCDCBC1, transparent: true, opacity: 0.55 })));
+  const fG = glyphMat.clone(), fL = lineMat.clone();
+  fG.uniforms.uAtlas.value = glyphMat.uniforms.uAtlas.value;
+  fG.uniforms.uCamDist = { value: 7.2 }; fL.uniforms.uCamDist = fG.uniforms.uCamDist;
+  // the hero converts its interior to screen colour in a final pass; drawn straight to the page here, the glyphs and
+  // branches get the same lift so they read as brightly
+  fG.uniforms.uColor.value.set(0.95, 0.945, 0.92); fL.uniforms.uColor.value.set(0.85, 0.84, 0.80); fL.uniforms.uLitColor.value.set(0.9451, 1.0, 0.3412);   // drawn straight to the page: sRGB values, accent #F1FF57
+  fG.fragmentShader = fG.fragmentShader.replace('gl_FragColor = vec4(uColor * a, a);', 'a = sqrt(a); gl_FragColor = vec4(uColor * a, a);');
+  fL.fragmentShader = fL.fragmentShader.replace('gl_FragColor = vec4(col * vA, vA);', 'float b = sqrt(vA); gl_FragColor = vec4(col * b, b);');
+  const ftree = makeTree(fG, fL); fSpin.add(ftree.grp);
+  const fo = new THREE.Quaternion().setFromAxisAngle(AX_Y, 0.6);
+  const fq1 = new THREE.Quaternion(), fq2 = new THREE.Quaternion(), fwq = new THREE.Quaternion(), saveRight = new THREE.Vector3();
+  const turn = (ax, ay) => { fq1.setFromAxisAngle(AX_Y, ax); fq2.setFromAxisAngle(AX_X, ay); fo.premultiply(fq2).premultiply(fq1).normalize(); };
+  function fsize(){
+    const w = fc.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2);
+    fr.setPixelRatio(dpr); fr.setSize(w, w, false);
+    fG.uniforms.uScale.value = (w * dpr * 0.5) / Math.tan(THREE.MathUtils.degToRad(fcam.fov) / 2);
+  }
+  new ResizeObserver(fsize).observe(fc); fsize();
+  const fd = { on: false, id: null, lx: 0, ly: 0, vx: 0, vy: 0, lt: 0 };
+  fc.addEventListener('pointerdown', e => { fd.on = true; fd.id = e.pointerId; fd.lx = e.clientX; fd.ly = e.clientY; fd.vx = fd.vy = 0; fd.lt = performance.now(); fc.setPointerCapture(e.pointerId); fc.classList.add('dragging'); });
+  fc.addEventListener('pointermove', e => {
+    if (!fd.on || e.pointerId !== fd.id) return;
+    const dx = e.clientX - fd.lx, dy = e.clientY - fd.ly, now = performance.now(), ms = Math.max(1, now - fd.lt);
+    turn(dx * 0.008, dy * 0.008); fd.vx = dx * 0.008 / ms * 1000; fd.vy = dy * 0.008 / ms * 1000;
+    fd.lx = e.clientX; fd.ly = e.clientY; fd.lt = now;
+  });
+  const fend = e => { if (!fd.on || e.pointerId !== fd.id) return; if (performance.now() - fd.lt > 80) fd.vx = fd.vy = 0; fd.on = false; fc.classList.remove('dragging'); };
+  fc.addEventListener('pointerup', fend); fc.addEventListener('pointercancel', fend);
+  let fvis = false;
+  new IntersectionObserver(([e]) => { const was = fvis; fvis = e.isIntersecting; if (fvis && !was) { fclock.getDelta(); requestAnimationFrame(floop); } }).observe(fc);
+  const fclock = new THREE.Clock();
+  function floop(){
+    if (!fvis) return;
+    requestAnimationFrame(floop);
+    const dt = Math.min(fclock.getDelta(), 0.05), t = fclock.elapsedTime;
+    if (!fd.on) { const k = Math.pow(0.04, dt); fd.vx *= k; fd.vy *= k; turn((fd.vx + (reduceMotion ? 0.02 : CFG.spinSpeed)) * dt, fd.vy * dt); }
+    fTilt.rotation.set(CFG.tilt, 0, 0); fSpin.quaternion.copy(fo);
+    // labels in the tree face the screen: point the shared text direction at this cube while it updates
+    saveRight.copy(camRight);
+    fSpin.updateWorldMatrix(true, false); fSpin.getWorldQuaternion(fwq).invert(); camRight.set(1, 0, 0).applyQuaternion(fwq);
+    ftree.update(reduceMotion ? t * 0.4 : t, dt);
+    camRight.copy(saveRight);
+    fr.render(fscene, fcam);
+  }
+}
+</script>
+</body>
+</html>
