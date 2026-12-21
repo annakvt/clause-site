@@ -9,64 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-  :root { --light: #F3F2EC; --stone: #CDCBC1; --mid: #4F4B3E; --dark: #2B2A22; --accent: #F1FF57;
-    --ink: var(--dark); --paper: var(--light); --muted: var(--stone); --stage-end: #F3F2EC;
-    --display: "Urbanist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --body: "Helvetica Neue", Helvetica, Arial, sans-serif; --pad: clamp(20px, 6.3vw, 81px);
-    /* section headings sit a fixed gap below the header; --hdr is the header's measured height, set by sizeNavmask() */
-    /* --hpb is the header's bottom padding (half its top padding); headings measure from the header's content, so it doesn't move them */
-    --hdr: 91px; --hpb: 20px; --head-top: calc(var(--hdr) - var(--hpb) + clamp(36px, 5vh, 48px)); }
-  * { box-sizing: border-box; min-width: 0; }
+  :root { --stage-end: #F3F2EC; }
   html { background: var(--dark); }
-  body { margin: 0; background: var(--dark); color: var(--paper); font: 16px/1.4 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, p { margin: 0; font-weight: 400; }
-  a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { background: var(--dark); color: var(--paper); }
 </style>
 </head>
-<body>
+<body data-page="home">
 
-<style>
-  #navmask { position: fixed; top: 0; left: 0; right: 0; z-index: 9; pointer-events: none; background: var(--dark); }
-  header { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px calc(var(--pad) * .63) var(--hpb); pointer-events: none; color: var(--ink); }
-  header .home { pointer-events: auto; display: block; padding: 4px 0; border: 0; }
-  .hlogo { display: block; width: clamp(110px, 11vw, 150px); height: auto; }
-  header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px clamp(20px, 4.3vw, 55px); pointer-events: auto; }
-  header nav a { font: 400 18px/1 var(--display); padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color .2s; }
-  header nav a:hover { border-bottom-color: currentColor; }
-  /* "Get in touch": chartreuse over dark backgrounds, dark with light text over light ones (header[data-bg] is set by syncHeaderColor) */
-  header nav a.cta { --cta-bg: var(--accent); --cta-fg: var(--dark); --cta-hover: #E3F23A;
-    background: var(--cta-bg); color: var(--cta-fg); padding: 10px 18px; margin: -4px 0; border: 0; border-radius: 0; transition: background-color .25s, color .25s, transform .2s; }
-  header[data-bg="light"] nav a.cta { --cta-bg: var(--dark); --cta-fg: var(--light); --cta-hover: var(--mid); }
-  header nav a.cta:hover { background: var(--cta-hover); transform: translateY(-1px); }
-  header nav a.cta:focus-visible { outline: 2px solid var(--cta-bg); outline-offset: 3px; }
-  @media (max-width: 640px) { :root { --hpb: 10px; } header { padding-top: 20px; align-items: flex-start; } header nav a { font-size: 15px; } header nav a.cta { padding: 8px 14px; } .hlogo { width: 92px; margin-top: 2px; } header .home { flex: none; } header nav { gap: 6px 14px; } }
-</style>
-<div id="navmask"></div>
-<header data-bg="light">
-  <a class="home" href="#hero" aria-label="Clause Technology, home"><svg class="hlogo" aria-hidden="true" viewBox="0 0 200 57" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#hlogoClip)">
-<path d="M13.2653 0.136023C13.1463 0.15303 12.7636 0.212554 12.415 0.263574C11.0289 0.459153 9.28573 1.00337 7.99321 1.65813C4.13266 3.60541 1.31804 7.20235 0.391168 11.3945C-0.561213 15.7058 0.280624 19.966 2.79763 23.5119C3.45239 24.4387 5.05954 26.0289 6.03743 26.7177C10.5953 29.9405 16.6922 30.3741 21.5987 27.8401C23.9541 26.6156 26.0714 24.5833 27.3725 22.2789C28.0187 21.1394 28.0782 21.2755 26.7262 20.7058C26.0799 20.4336 25.4337 20.1615 25.2891 20.102L25.017 19.9915L24.6259 20.6887C23.2568 23.1292 21.114 24.966 18.5544 25.8843C17.3725 26.3095 16.3265 26.4711 14.8384 26.4711C13.3333 26.4796 12.4915 26.352 11.182 25.9353C7.56804 24.7704 4.65137 21.6411 3.70749 17.8826C2.55954 13.3248 3.99661 8.59691 7.41498 5.73977C9.55783 3.93705 11.9898 3.0697 14.8384 3.06119C17.1004 3.06119 19.0391 3.63942 21.0034 4.90643C22.381 5.79929 24.1837 7.8316 24.7789 9.15814C24.864 9.36222 24.9745 9.52378 25.017 9.52378C25.1361 9.52378 27.7466 8.41834 27.8316 8.34181C27.9762 8.19725 27.0748 6.64963 26.233 5.5697C23.9456 2.64453 20.6293 0.739766 16.9048 0.212555C16.1225 0.102011 13.835 0.0594924 13.2653 0.136023ZM155.995 0.144527C155.374 0.221058 154.005 0.544188 153.452 0.739766C151.182 1.55609 149.26 3.23977 148.512 5.0765C148.095 6.11392 148.01 6.59861 148.01 7.90813C148.019 8.98807 148.044 9.23466 148.248 9.90643C148.682 11.335 149.388 12.3469 150.595 13.2568C151.913 14.2517 153.35 14.8384 156.905 15.8503C160.332 16.8282 161.327 17.1938 162.466 17.8996C164.031 18.8775 164.685 20.1105 164.609 21.9132C164.575 22.7296 164.549 22.8401 164.218 23.5034C163.155 25.6377 160.23 26.8622 156.913 26.5391C155.595 26.42 154.736 26.1905 153.75 25.7143C153.087 25.3911 152.823 25.1956 152.211 24.5918C151.582 23.9626 151.412 23.733 151.08 23.0442C150.867 22.602 150.638 21.9898 150.578 21.6922C150.519 21.3945 150.425 21.1309 150.366 21.1139C150.272 21.0799 149.643 21.199 147.687 21.6156C147.321 21.6922 147.279 21.7177 147.279 21.9387C147.279 22.2704 147.662 23.5459 147.951 24.1922C148.75 25.9524 150.434 27.5595 152.364 28.4013C155.476 29.7704 159.558 29.8384 162.713 28.5799C165.434 27.483 167.296 25.4336 167.832 22.9251C167.925 22.483 167.951 22.0153 167.917 21.1734C167.815 18.4949 166.76 16.6751 164.498 15.2636C163.223 14.4643 161.76 13.92 158.418 13.0017C155.383 12.1768 154.141 11.7007 153.061 10.9694C151.888 10.17 151.276 9.03058 151.276 7.65303C151.276 6.48807 151.675 5.55269 152.56 4.65983C154.048 3.17174 156.837 2.55099 159.413 3.14623C161.854 3.71596 163.725 5.55269 164.26 7.92514C164.379 8.45235 164.413 8.51188 164.575 8.46936C164.668 8.45235 165.383 8.30779 166.139 8.15473C167.066 7.97616 167.551 7.84011 167.577 7.76358C167.645 7.59351 167.321 6.42004 166.998 5.64623C166.259 3.87752 164.685 2.20235 162.874 1.27548C161.964 0.807792 160.604 0.382624 159.515 0.221059C158.69 0.0935082 156.701 0.0509898 155.995 0.144527ZM42.0068 29.0816H59.6089V26.1054H45.2381V0.510173H42.0068V29.0816ZM109.975 10.3911C110 21.233 109.966 20.5017 110.51 22.1513C111.242 24.3877 112.687 26.25 114.702 27.568C118.291 29.9064 123.554 30.1275 127.534 28.1037C130.383 26.6496 132.194 24.2942 133.019 21.0034C133.197 20.2891 133.197 20.1275 133.223 10.3911L133.257 0.510173H130.017L129.975 20.0255L129.779 20.7058C129.133 23.0017 127.704 24.6853 125.561 25.6802C123.223 26.7772 119.975 26.7772 117.636 25.6887C115.527 24.7024 114.167 23.1292 113.461 20.8588L113.223 20.1105L113.18 0.510173H109.94L109.975 10.3911ZM182.313 29.0816H200L199.983 27.6105L199.957 26.1479L192.755 26.1224L185.544 26.1054V16.2415L192.543 16.2245L199.532 16.199L199.558 14.7704L199.575 13.3503H185.544V3.40133H200V0.510173H182.313V29.0816Z" fill="currentColor"/>
-<path d="M83.5936 0.264301H86.3417L91.2964 14.926L97.0029 29.5876H94.0265L91.8482 22.8454H78.0872L75.9298 29.5876H72.9325L78.2631 14.926L83.5936 0.264301ZM79.3858 20.0785H90.5496L84.9572 4.76752L79.3858 20.0785Z" fill="currentColor"/>
-</g>
-<path d="M1.48438 54.4333V44.0908H2.60718V48.6927H11.8268V49.8155H2.60718V54.4333H1.48438Z" fill="currentColor"/>
-<path d="M21.094 44.5786H27.7893V45.7039H22.3068V48.492H27.3767V49.5548H22.3068V52.668H27.883V53.762H21.094V44.5786ZM45.547 44.3286C46.7098 44.3286 47.6121 44.6349 48.2539 45.2475C48.8957 45.8602 49.252 46.5562 49.3229 47.3355H48.1101C47.9726 46.7437 47.6975 46.2749 47.2849 45.9289C46.8765 45.583 46.3014 45.4101 45.5595 45.4101C44.6552 45.4101 43.9237 45.7289 43.3653 46.3665C42.811 47 42.5338 47.9732 42.5338 49.2859C42.5338 50.3612 42.7839 51.2343 43.284 51.9053C43.7883 52.5721 44.5385 52.9055 45.5345 52.9055C46.4514 52.9055 47.1495 52.5534 47.6288 51.849C47.883 51.4781 48.0726 50.9905 48.1976 50.3862H49.4104C49.302 51.3531 48.9436 52.1637 48.3352 52.818C47.6058 53.6057 46.6223 53.9995 45.3845 53.9995C44.3176 53.9995 43.4216 53.6765 42.6964 53.0305C41.742 52.1762 41.2648 50.8571 41.2648 49.0734C41.2648 47.7189 41.6232 46.6083 42.3401 45.7414C43.1152 44.7995 44.1842 44.3286 45.547 44.3286ZM63.1235 44.5786H64.38V48.3732H69.1561V44.5786H70.4127V53.762H69.1561V49.4672H64.38V53.762H63.1235V44.5786ZM84.5071 44.5786H85.9762L90.6147 52.0178V44.5786H91.7962V53.762H90.4022L85.6949 46.329V53.762H84.5071V44.5786ZM109.885 44.3286C111.507 44.3286 112.707 44.8495 113.486 45.8914C114.095 46.7041 114.399 47.7439 114.399 49.0109C114.399 50.382 114.051 51.5219 113.355 52.4304C112.538 53.4973 111.373 54.0308 109.86 54.0308C108.448 54.0308 107.337 53.564 106.528 52.6305C105.807 51.7303 105.447 50.5925 105.447 49.2172C105.447 47.9752 105.755 46.9125 106.372 46.029C107.164 44.8954 108.335 44.3286 109.885 44.3286ZM110.01 52.918C111.106 52.918 111.898 52.5263 112.386 51.7428C112.878 50.9551 113.124 50.0507 113.124 49.0296C113.124 47.9502 112.84 47.0813 112.273 46.4228C111.711 45.7643 110.94 45.4351 109.96 45.4351C109.01 45.4351 108.235 45.7622 107.635 46.4166C107.035 47.0667 106.735 48.0273 106.735 49.2985C106.735 50.3153 106.991 51.1739 107.504 51.874C108.02 52.57 108.856 52.918 110.01 52.918ZM128.049 44.5786H129.293V52.668H133.945V53.762H128.049V44.5786ZM151.302 44.3286C152.923 44.3286 154.124 44.8495 154.903 45.8914C155.512 46.7041 155.816 47.7439 155.816 49.0109C155.816 50.382 155.468 51.5219 154.772 52.4304C153.955 53.4973 152.79 54.0308 151.277 54.0308C149.864 54.0308 148.754 53.564 147.945 52.6305C147.224 51.7303 146.864 50.5925 146.864 49.2172C146.864 47.9752 147.172 46.9125 147.789 46.029C148.581 44.8954 149.752 44.3286 151.302 44.3286ZM151.427 52.918C152.523 52.918 153.315 52.5263 153.803 51.7428C154.295 50.9551 154.54 50.0507 154.54 49.0296C154.54 47.9502 154.257 47.0813 153.69 46.4228C153.128 45.7643 152.357 45.4351 151.377 45.4351C150.427 45.4351 149.652 45.7622 149.052 46.4166C148.452 47.0667 148.152 48.0273 148.152 49.2985C148.152 50.3153 148.408 51.1739 148.92 51.874C149.437 52.57 150.273 52.918 151.427 52.918ZM173.436 44.3411C174.299 44.3411 175.045 44.5078 175.674 44.8412C176.587 45.3205 177.145 46.1602 177.349 47.3605H176.118C175.968 46.6895 175.657 46.2019 175.186 45.8977C174.715 45.5893 174.122 45.4351 173.405 45.4351C172.555 45.4351 171.838 45.7539 171.254 46.3915C170.675 47.0292 170.385 47.9794 170.385 49.2422C170.385 50.3341 170.625 51.2239 171.104 51.9115C171.583 52.595 172.365 52.9368 173.448 52.9368C174.278 52.9368 174.963 52.6971 175.505 52.2179C176.051 51.7344 176.33 50.9551 176.343 49.8798H173.467V48.8484H177.499V53.762H176.699L176.399 52.5804C175.978 53.043 175.605 53.364 175.28 53.5432C174.734 53.8516 174.04 54.0058 173.198 54.0058C172.111 54.0058 171.175 53.6536 170.392 52.9493C169.537 52.0657 169.11 50.853 169.11 49.311C169.11 47.7731 169.527 46.5499 170.36 45.6414C171.152 44.7745 172.177 44.3411 173.436 44.3411ZM190.881 44.5786H192.331L194.97 48.9921L197.608 44.5786H199.064L195.595 50.0611V53.762H194.351V50.0611L190.881 44.5786Z" fill="currentColor"/>
-<defs>
-<clipPath id="hlogoClip">
-<rect width="200" height="29.7619" fill="currentColor"/>
-</clipPath>
-</defs>
-</svg></a>
-  <nav aria-label="Main">
-    <a href="#ventures">Ventures</a>
-    <a href="#about">About us</a>
-    <a href="#opportunities">Opportunities</a>
-    <a class="cta" href="#contact">Get in touch</a>
-  </nav>
-</header>
+<script src="components.js" data-part="header"></script>
 
 <style>
   #hero { height: 170vh; position: relative; }
@@ -241,42 +193,7 @@
   </div>
 </section>
 
-<style>
-  footer { position: relative; z-index: 1; background: var(--dark); color: var(--paper); padding: clamp(64px, 9vw, 110px) var(--pad) 40px; }
-  .ftop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; }
-  .ftop > div:first-child { display: flex; align-items: center; justify-content: center; height: 100%; }
-  #fcube { display: block; width: min(100%, 340px); aspect-ratio: 1; touch-action: none; cursor: grab; }
-  #fcube.dragging { cursor: grabbing; }
-  .fline { font: 400 clamp(30px, 3.3vw, 46px)/1.1 var(--display); letter-spacing: -.01em; max-width: 13em; }
-  .fcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(56px, 8vw, 104px); }
-  .fcols h3 { font: 500 12px/1.2 var(--body); letter-spacing: .08em; color: var(--accent); margin-bottom: 22px; }
-  .fcols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .fcols a, .fcols address { font-size: 15px; line-height: 1.4; font-style: normal; }
-  .fcols a:hover, .fbot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .fbot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--mid); font-size: 14px; color: var(--stone); }
-  .fbot nav { display: flex; gap: 24px; }
-  @media (max-width: 860px) { .ftop { grid-template-columns: 1fr; } #fcube { width: min(100%, 300px); } .fcols { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 480px) { .fcols { grid-template-columns: 1fr; } }
-</style>
-<footer>
-  <div class="ftop">
-    <div>
-      <canvas id="fcube" aria-label="A see-through cube with a decision tree working inside it. Drag to turn it."></canvas>
-    </div>
-    <div>
-      <p class="fline">Clear in reasoning. Simple in design. Reliable in use.</p>
-      <div class="fcols">
-        <div><h3>QUICK LINKS</h3><ul><li><a href="#ventures">Ventures</a></li><li><a href="#about">About Us</a></li><li><a href="#opportunities">Opportunities</a></li><li><a href="#contact">Contact</a></li></ul></div>
-        <div><h3>CONTACT</h3><ul><li><a href="mailto:info@clause.tech">info@clause.tech</a></li><li><address>1530 - 320 Granville St<br>Vancouver, BC, V6C 1S9</address></li></ul></div>
-        <div><h3>SOCIALS</h3><ul><li><a href="https://www.linkedin.com/">LinkedIn ↗</a></li></ul></div>
-      </div>
-    </div>
-  </div>
-  <div class="fbot">
-    <span>© 2026 Clause Technology Inc. All rights reserved.</span>
-    <nav aria-label="Legal"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a></nav>
-  </div>
-</footer>
+<script src="components.js" data-part="footer"></script>
 
 
 <script type="importmap">
@@ -683,14 +600,12 @@ const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 {
   const wrap = document.getElementById('vwrap'), list = document.getElementById('vindex');
   const reducedIdx = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  list.innerHTML = VENTURES.map((v, i) => `<li><a class="vrow" href="#model">
+  list.innerHTML = VENTURES.map((v, i) => `<li><a class="vrow" href="ventures/">
     <span class="k">${String(i + 1).padStart(2, '0')}</span>
     <span><span class="rn">${esc(v.name)}</span><span class="desc">${esc(v.desc)}</span></span>
     <span class="meta">${esc(v.domain)}</span>
     <span class="go">View<span class="ar" aria-hidden="true">→</span></span>
   </a></li>`).join('');
-  // the venture pages are not built in this mock yet
-  list.addEventListener('click', e => { if (e.target.closest('.vrow')) e.preventDefault(); });
 
   // the frame and its strip of photos, plus a light copy of the list drawn over the frame only
   const track = document.createElement('div'); track.className = 'vtrack'; track.setAttribute('aria-hidden', 'true');
