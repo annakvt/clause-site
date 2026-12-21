@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero cube variants | Clause</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* Review page only: the hero cube with three surface finishes, side by side. No scroll choreography,
+     no interior reveal. Geometry, tilt, spin, bob, lighting, shadow and drag-to-turn match index.html. */
+  html, body { background: var(--light); color: var(--ink); }
+  .intro { padding: 40px var(--pad) 0; }
+  .intro h1 { font: 500 clamp(21px, 2.05vw, 26px)/1.13 var(--display); }
+  .intro p { margin-top: 10px; color: var(--mid); max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: calc(100svh - 120px); }
+  .panel { position: relative; display: flex; flex-direction: column; min-height: 460px; }
+  .panel + .panel { box-shadow: inset 1px 0 0 rgba(43,42,34,.12); }
+  .stage { position: relative; flex: 1; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+  .stage canvas.dragging { cursor: grabbing; }
+  .shadow { position: absolute; left: 50%; top: 0; width: 300px; height: 44px; pointer-events: none; will-change: transform, opacity;
+    background: radial-gradient(closest-side, rgba(43,42,34,.30), rgba(43,42,34,.12) 55%, rgba(43,42,34,0) 100%); filter: blur(5px); }
+  .label { padding: 0 var(--pad) 40px; text-align: center; }
+  .label h2 { font: 500 18px/1.2 var(--display); }
+  .label .n { margin-right: 1.2em; }
+  .label p { margin-top: 6px; font-size: 14px; color: var(--mid); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .panel { min-height: 80svh; } .panel + .panel { box-shadow: inset 0 1px 0 rgba(43,42,34,.12); } }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Hero cube: surface variants</h1>
+  <p>The same cube as the home page hero, with only its finish changed. Drag a cube to turn it.</p>
+</div>
+
+<main class="grid">
+  <section class="panel" data-variant="glass">
+    <div class="stage"><div class="shadow"></div><canvas aria-label="A slowly turning cube of opaque black glass."></canvas></div>
+    <div class="label"><h2><span class="n">[1]</span>Black glass</h2><p>Polished, opaque, mirror-like reflections</p></div>
+  </section>
+  <section class="panel" data-variant="keycap">
+    <div class="stage"><div class="shadow"></div><canvas aria-label="A slowly turning cube finished like a keyboard keycap."></canvas></div>
+    <div class="label"><h2><span class="n">[2]</span>Keycap</h2><p>Matte textured plastic, a shallow dish in each face</p></div>
+  </section>
+  <section class="panel" data-variant="etched">
+    <div class="stage"><div class="shadow"></div><canvas aria-label="A slowly turning cube of dark anodised aluminium engraved with a fine grid."></canvas></div>
+    <div class="label"><h2><span class="n">[3]</span>Etched aluminium</h2><p>Bead-blasted anodised metal, engraved with the grid from inside the box</p></div>
+  </section>
+</main>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* Same settings as the hero (index.html) */
+const CFG = { spinSpeed: 0.11, tilt: 0.42, cubeFill: 0.36 };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = 1;
+const fovR = THREE.MathUtils.degToRad(30);
+const DRAG_SENS = 0.008;
+const AX_X = new THREE.Vector3(1, 0, 0), AX_Y = new THREE.Vector3(0, 1, 0);
+
+/* ---------------- Procedural surface maps ----------------
+   Each face of RoundedBoxGeometry is UV-mapped 0..1, so one square map covers every face. */
+function hash(x, y){ const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+function vnoise(x, y, period){
+  // tileable value noise
+  const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+  const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  const w = (a) => ((a % period) + period) % period;
+  const a = hash(w(xi), w(yi)), b = hash(w(xi + 1), w(yi)), c = hash(w(xi), w(yi + 1)), d = hash(w(xi + 1), w(yi + 1));
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+// height(u, v) in UV units -> tangent-space normal map
+function normalMap(N, height){
+  const h = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) h[y * N + x] = height((x + 0.5) / N, (y + 0.5) / N);
+  const data = new Uint8Array(N * N * 4);
+  const at = (x, y) => h[Math.min(N - 1, Math.max(0, y)) * N + Math.min(N - 1, Math.max(0, x))];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const dx = (at(x + 1, y) - at(x - 1, y)) * N / 2, dy = (at(x, y + 1) - at(x, y - 1)) * N / 2;
+    const l = Math.hypot(dx, dy, 1), i = (y * N + x) * 4;
+    data[i] = (-dx / l * 0.5 + 0.5) * 255; data[i + 1] = (-dy / l * 0.5 + 0.5) * 255; data[i + 2] = (1 / l * 0.5 + 0.5) * 255; data[i + 3] = 255;
+  }
+  return dataTex(N, data);
+}
+function greyMap(N, fn, srgb){
+  const data = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const g = Math.max(0, Math.min(1, fn((x + 0.5) / N, (y + 0.5) / N))) * 255, i = (y * N + x) * 4;
+    data[i] = data[i + 1] = data[i + 2] = g; data[i + 3] = 255;
+  }
+  const t = dataTex(N, data); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function dataTex(N, data){
+  const t = new THREE.DataTexture(data, N, N, THREE.RGBAFormat);
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8;
+  t.needsUpdate = true; return t;
+}
+const ss = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+
+/* ---------------- The three finishes ---------------- */
+const VARIANTS = {
+  // [1] Opaque black glass: near-black, polished, a full clearcoat, so the room reflects crisply across each face
+  glass: () => new THREE.MeshPhysicalMaterial({
+    color: 0x060605, roughness: 0.04, metalness: 0, ior: 1.52, specularIntensity: 1,
+    clearcoat: 1, clearcoatRoughness: 0.015, envMapIntensity: 1.35,
+  }),
+
+  // [2] Keycap: warm stone PBT plastic. Fine sandblasted grain and a shallow spherical dish in each face, like the top of a key.
+  keycap: () => {
+    const N = 1024;
+    const grain = (u, v) => vnoise(u * 260, v * 260, 260) * 0.65 + vnoise(u * 520, v * 520, 520) * 0.35;
+    const dish = (u, v) => { const r2 = ((u - 0.5) ** 2 + (v - 0.5) ** 2) / (0.43 ** 2); const k = Math.max(0, 1 - r2); return -0.07 * k * k; };
+    const normal = normalMap(N, (u, v) => dish(u, v) + grain(u, v) * 0.00022);
+    const rough = greyMap(512, (u, v) => 0.62 + (vnoise(u * 140, v * 140, 140) - 0.5) * 0.16);
+    return new THREE.MeshPhysicalMaterial({
+      color: 0xC9C6BA, roughness: 1, roughnessMap: rough, metalness: 0,
+      normalMap: normal, normalScale: new THREE.Vector2(1, 1),
+      sheen: 0.25, sheenRoughness: 0.8, sheenColor: new THREE.Color(0xffffff), envMapIntensity: 0.55,
+    });
+  },
+
+  // [3] Etched aluminium: dark warm anodised metal, bead-blasted, engraved with the same 4-per-unit grid
+  //     that lines the walls inside the hero cube (8 x 8 cells a face). The grooves are darker and rougher.
+  etched: () => {
+    const N = 1024, CELLS = 8, W = 0.0045;
+    const groove = (u, v) => {
+      // distance to the nearest inner grid line (face borders are left to the rounded edge)
+      let d = 1;
+      for (const c of [u, v]) { const g = c * CELLS, k = Math.round(g); if (k > 0 && k < CELLS) d = Math.min(d, Math.abs(g - k) / CELLS); }
+      return 1 - ss(W * 0.35, W, d);   // 1 in the groove, 0 on the face
+    };
+    const blast = (u, v) => vnoise(u * 380, v * 380, 380);
+    const normal = normalMap(N, (u, v) => -groove(u, v) * 0.0028 + blast(u, v) * 0.00008);
+    const rough = greyMap(N, (u, v) => 0.4 + (blast(u, v) - 0.5) * 0.08 + groove(u, v) * 0.35);
+    const albedo = greyMap(N, (u, v) => 1 - groove(u, v) * 0.45, true);
+    return new THREE.MeshPhysicalMaterial({
+      color: 0x4A473C, map: albedo, metalness: 1, roughness: 1, roughnessMap: rough,
+      normalMap: normal, normalScale: new THREE.Vector2(1, 1),
+      clearcoat: 0.15, clearcoatRoughness: 0.5, envMapIntensity: 1.0,
+    });
+  },
+};
+
+/* ---------------- One stage per panel ---------------- */
+const stages = [...document.querySelectorAll('.panel')].map(panel => {
+  const canvas = panel.querySelector('canvas'), box = panel.querySelector('.stage'), shadowEl = panel.querySelector('.shadow');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.NoToneMapping;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  const tilt = new THREE.Group(); scene.add(tilt);
+  const spin = new THREE.Group(); tilt.add(spin);
+  spin.add(new THREE.Mesh(new RoundedBoxGeometry(2 * S, 2 * S, 2 * S, 5, 0.035), VARIANTS[panel.dataset.variant]()));
+  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(-2, 5, 4); scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.45));
+
+  const st = { canvas, renderer, camera, scene, tilt, spin, shadowEl, W: 1, H: 1, cubePx: 200, visible: true,
+    orient: new THREE.Quaternion().setFromAxisAngle(AX_Y, 0.6), sway: new THREE.Vector2(),
+    ptr: { x: 0, y: 0, inside: false }, drag: { on: false, id: null, lx: 0, ly: 0, vx: 0, vy: 0, lt: 0 } };
+
+  function resize(){
+    st.W = box.clientWidth; st.H = box.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(st.W, st.H, false);
+    camera.aspect = st.W / st.H;
+    st.cubePx = CFG.cubeFill * Math.min(st.W, st.H) * 1.6;   // a touch larger than the hero: each panel is a third of the width
+    camera.position.set(0, 0, ((st.H / st.cubePx) * 2 * S * 1.15) / (2 * Math.tan(fovR / 2)));
+    camera.updateProjectionMatrix();
+    shadowEl.style.width = (st.cubePx * 1.25) + 'px'; shadowEl.style.height = (st.cubePx * 0.16) + 'px';
+  }
+  new ResizeObserver(resize).observe(box); resize();
+  new IntersectionObserver(([e]) => { st.visible = e.isIntersecting; }).observe(box);
+
+  // pointer lean + drag to turn, as on the hero
+  const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion();
+  st.rotateBy = (ax, ay) => { _qa.setFromAxisAngle(AX_Y, ax); _qb.setFromAxisAngle(AX_X, ay); st.orient.premultiply(_qb).premultiply(_qa).normalize(); };
+  const d = st.drag, p = st.ptr;
+  canvas.addEventListener('pointermove', e => {
+    const b = canvas.getBoundingClientRect(); p.x = e.clientX - b.left; p.y = e.clientY - b.top; p.inside = true;
+    if (!d.on || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.lx, dy = e.clientY - d.ly, now = performance.now(), ms = Math.max(1, now - d.lt);
+    st.rotateBy(dx * DRAG_SENS, dy * DRAG_SENS);
+    d.vx = dx * DRAG_SENS / ms * 1000; d.vy = dy * DRAG_SENS / ms * 1000; d.lx = e.clientX; d.ly = e.clientY; d.lt = now;
+  });
+  canvas.addEventListener('pointerleave', () => { if (!d.on) p.inside = false; });
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    d.on = true; d.id = e.pointerId; d.lx = e.clientX; d.ly = e.clientY; d.vx = d.vy = 0; d.lt = performance.now();
+    canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
+  });
+  const endDrag = e => {
+    if (!d.on || e.pointerId !== d.id) return;
+    if (performance.now() - d.lt > 80) d.vx = d.vy = 0;
+    d.on = false; canvas.classList.remove('dragging');
+  };
+  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+  return st;
+});
+
+/* ---------------- Loop ---------------- */
+const clock = new THREE.Clock();
+function frame(){
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  const bob = reduceMotion ? 0 : Math.sin(t * 0.6) * 0.05;
+  for (const st of stages) {
+    if (!st.visible) continue;
+    const d = st.drag, p = st.ptr;
+    if (!d.on) {
+      const k = Math.pow(0.04, dt); d.vx *= k; d.vy *= k;
+      st.rotateBy((d.vx + (reduceMotion ? 0.02 : CFG.spinSpeed)) * dt, d.vy * dt);
+    }
+    const tx = p.inside ? (1 - p.y / st.H - 0.5) * 0.12 : 0, ty = p.inside ? (p.x / st.W - 0.5) * 0.18 : 0;
+    st.sway.x += (tx - st.sway.x) * Math.min(1, dt * 2); st.sway.y += (ty - st.sway.y) * Math.min(1, dt * 2);
+    st.tilt.rotation.set(CFG.tilt - st.sway.x, st.sway.y, 0); st.tilt.position.y = bob; st.spin.quaternion.copy(st.orient);
+    const lift = (bob + 0.05) / 0.1;
+    st.shadowEl.style.transform = `translate(-50%, ${(st.H / 2 + st.cubePx * 0.86).toFixed(1)}px) scale(${(1 - lift * 0.08).toFixed(3)})`;
+    st.shadowEl.style.opacity = (1 - lift * 0.25).toFixed(3);
+    st.renderer.render(st.scene, st.camera);
+  }
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
