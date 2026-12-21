@@ -332,7 +332,7 @@ dCards.forEach(card => {
 });
 
 /* ---------------- Opener: Life ----------------
-   Conway's Game of Life on a 12px grid (twice the cards' 6px dot-matrix pitch), drawn as dark squares on one canvas over
+   Conway's Game of Life on a 9px grid (shared with the About and Opportunities openers), drawn as dark squares on one canvas over
    the top of #ventures. At rest it lives in the opener's right column, beside the statement, and never dies out: small
    soups and the odd south-bound glider are dropped in to keep it turning over. Each cell has a weight (0–1) from a mask:
    births need room, and cells near the mask's ragged edge die off, so the field has a soft, living boundary.
@@ -341,7 +341,7 @@ dCards.forEach(card => {
    Text blocks are kept clear. Under 820px the field sits under the opener copy and the cards are simply there;
    with reduced motion it shows one still, evolved frame. */
 {
-const CELL = 12, SQ = 8, TICK = 420;   // a slow, ambient pace
+const CELL = 9, SQ = 4.4, TICK = 420;   // a slow, ambient pace; SQ matches the largest square in About's opener field (1 + 3.4px)
 const lifeCv = document.createElement('canvas'); lifeCv.className = 'life'; lifeCv.setAttribute('aria-hidden', 'true');
 ventEl.prepend(lifeCv);
 const lctx = lifeCv.getContext('2d');
@@ -461,8 +461,11 @@ const ACC = [241, 255, 87], SET = [142, 138, 124], NCOL = 16;
 const LCOL = [...Array(NCOL)].map((_, k) => { const t = k / (NCOL - 1), e = t * t * (3 - 2 * t); return `rgb(${ACC.map((v, j) => Math.round(v + (SET[j] - v) * e)).join(',')})`; });
 const BUCKETS = [...Array(NCOL)].map(() => []), GH = [], HELD = [];
 function lifeDraw(dt){
-  const { cols, rows, a, age, ghost, dpr } = L, off = (CELL - SQ) / 2, f = L.acc / TICK, gk = Math.exp(-dt / 700);
-  lctx.setTransform(dpr, 0, 0, dpr, 0, 0); lctx.clearRect(0, 0, L.W, L.H);
+  const { cols, rows, a, age, ghost, dpr } = L, f = L.acc / TICK, gk = Math.exp(-dt / 700);
+  // drawn in device pixels and snapped, as About's field is, so the small squares stay crisp
+  const s = Math.max(1, Math.round(SQ * dpr)), off = Math.round((CELL * dpr - s) / 2);
+  const sqr = i => lctx.fillRect(Math.round((i % cols) * CELL * dpr) + off, Math.round(((i / cols) | 0) * CELL * dpr) + off, s, s);
+  lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, lifeCv.width, lifeCv.height);
   BUCKETS.forEach(b => { b.length = 0; }); GH.length = 0; HELD.length = 0;
   for (let i = 0; i < cols * rows; i++) {
     if (a[i] && L.hold[i]) { HELD.push(i); ghost[i] = 0; }
@@ -471,7 +474,7 @@ function lifeDraw(dt){
   }
   // ghosts of the dead: a faint grey that fades away
   lctx.fillStyle = LCOL[NCOL - 1];
-  for (const i of GH) { lctx.globalAlpha = ghost[i] * .16; lctx.fillRect((i % cols) * CELL + off, ((i / cols) | 0) * CELL + off, SQ, SQ); }
+  for (const i of GH) { lctx.globalAlpha = ghost[i] * .16; sqr(i); }
   // live cells, oldest first so newborns sit on top; a newborn fades in over the first part of its generation
   for (let k = NCOL - 1; k >= 0; k--) {
     const b = BUCKETS[k]; if (!b.length) continue;
@@ -479,12 +482,12 @@ function lifeDraw(dt){
     const al = k === NCOL - 1 ? .55 : .55 + .45 * (1 - k / (NCOL - 1));
     for (const i of b) {
       lctx.globalAlpha = age[i] === 0 ? al * c01(f * 2.5 + .15) : al;
-      lctx.fillRect((i % cols) * CELL + off, ((i / cols) | 0) * CELL + off, SQ, SQ);
+      sqr(i);
     }
   }
   // cells the visitor placed hold full chartreuse for a few generations
   lctx.globalAlpha = 1; lctx.fillStyle = LCOL[0];
-  for (const i of HELD) lctx.fillRect((i % cols) * CELL + off, ((i / cols) | 0) * CELL + off, SQ, SQ);
+  for (const i of HELD) sqr(i);
 }
 function loop(now){
   L.raf = 0;

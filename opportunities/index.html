@@ -250,10 +250,10 @@ addEventListener('scroll', updateNavMask, { passive: true });
 addEventListener('resize', () => { sizeNavmask(); updateNavMask(); });
 sizeNavmask(); updateNavMask(); syncHeaderColor();
 
-/* ---------------- dot-matrix field: a 6px grid, each square sized and faded by a brightness function (design.md §7) ---------------- */
+/* ---------------- dot-matrix field: a 6px grid (o.step overrides), each square sized and faded by a brightness function (design.md §7) ---------------- */
 function dotField(cv, color, fn, o = {}){
   const ctx = cv.getContext('2d'); let W = 0, H = 0, vis = false, raf = 0, ptr = null;
-  const S = 6, smin = o.smin ?? 1, smax = o.smax ?? 4.4, amin = o.amin ?? .16, amax = o.amax ?? .76;
+  const S = o.step ?? 6, smin = o.smin ?? 1, smax = o.smax ?? 4.4, amin = o.amin ?? .16, amax = o.amax ?? .76;
   function size(){ const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
   function draw(t){
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = color;
@@ -323,18 +323,19 @@ wireForm(document.getElementById('a-form'), 'join');
 
 /* =================== A · Bands =================== */
 {
-  /* [1] a flat team: five equal blocks side by side, a slow sprint wave passing across them */
+  /* [1] a flat team: five equal blocks side by side, a slow sprint wave passing across them.
+     On a 9px grid with squares up to 4.4px, the density of the Ventures and About openers */
   dotField(document.getElementById('aField'), '#2B2A22', (x, y, t, W, H) => {
     const n = 5, gap = .035, bw = (.92 - gap * (n - 1)) / n, top = .42, bh = Math.min(.42, bw * W / H);
-    let b = .1 * hash2(Math.floor(x * W / 6), Math.floor(y * H / 6));
+    let b = .1 * hash2(Math.floor(x * W / 9), Math.floor(y * H / 9));
     const lx = x - .04;
     if (y > top && y < top + bh && lx > 0 && lx < .92) {
       const k = Math.floor(lx / (bw + gap)), u = lx - k * (bw + gap);
       if (u < bw) { const wave = .5 + .5 * Math.sin(t * .9 - k * 1.1); b = .38 + .5 * wave * (1 - Math.abs(u / bw - .5)); }
     }
-    if (Math.abs(y - (top + bh / 2)) < .006 && x > .04 && x < .96) b = Math.max(b, .45);
+    if (Math.abs(y - (top + bh / 2)) * H < 4.5 && x > .04 && x < .96) b = Math.max(b, .45);
     return b * fade(x, y);
-  });
+  }, { step: 9 });
   /* [3] the pool, after a tiled pool floor seen through moving water: a mosaic of 24px tiles (3 x 3 dots and a dark joint) whose grid
      wobbles with refraction, crossed by a drifting web of bright caustic lines. An organic shoreline on the left; it runs
      flush to the top, bottom and right of the band. The pointer sends out a ripple and brightens the water around it. */

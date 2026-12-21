@@ -198,7 +198,7 @@
 
 <script>
 /* ---------------- [1] Hero pixel field ----------------
-   The dot-matrix used for the headshots, drawn in dark pixels on light: squares on a 6px grid, 1-4.4px and
+   Drawn in dark pixels on light at the Ventures opener's Life density: squares on a 9px grid, 1-4.4px and
    .16-.76 opacity, bigger and darker where the field is brighter. A faint 2D copy of the footer cube's decision tree
    (4 test levels, 16 leaves) is traced through it; 6-bit packets fall through the tests and darken their branch,
    which fades over about a second. The field dissolves at its top and sides and stops flush with the section's
@@ -206,7 +206,7 @@
 {
   const wrap = document.querySelector('.C .hfield'), cv = document.getElementById('hfield');
   if (wrap && cv) {
-    const ctx = cv.getContext('2d'), G = 6, LV = 5, FEAT = 6;
+    const ctx = cv.getContext('2d'), G = 9, LV = 5, FEAT = 6;   // 9px grid, as the Ventures Life field
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     const segD = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy || 1; let t = ((x - a[0]) * dx + (y - a[1]) * dy) / l; t = Math.max(0, Math.min(1, t)); return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
