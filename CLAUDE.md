@@ -33,6 +33,10 @@ Shared pieces live at the root; everything page-specific stays inline in the pag
 - Each page keeps its own nav-mask script (`sampleBg()` / `syncHeaderColor()` / `sizeNavmask()`). On scroll it samples the band behind the fixed header and sets `header[data-bg]` and `--hdr`, which drives `--head-top` (the section heading offset). New sections must be full-bleed bands with a solid background so the sampling works.
 - Fonts: Urbanist from Google Fonts (display) + Helvetica Neue (body).
 
+## Git
+
+Commit directly to `main`. Only create a branch when the user asks to work in one.
+
 ## Current state / gotchas
 
 - Links are folder-style (`ventures/`), so preview through a server: opening the files directly (file://) shows folder listings. Privacy and Terms are still `#privacy`/`#terms` placeholders.
