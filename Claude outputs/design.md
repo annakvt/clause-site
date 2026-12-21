@@ -200,6 +200,11 @@ A counter `.k` ("01 / 05"), then an h2 at 26–34px, 18px below, then 17px body 
 - A `--dark` box with a 1px accent outline and an 18px solid accent square flush on its left edge as the node. Text is mono 500 14px in `--light`.
 - Accent 1px lines join the labels. The labels drift slowly on a loop that pauses off-screen.
 
+### Route tree (Contact [2])
+- This is a decision tree on its side, drawn on a canvas on dark. An accent root square leads to four branch nodes, which are the route buttons (`.br`). The chosen branch is accent and opens its leaves, which are small `--light` squares with names. The other branches are `--mid` and fold in.
+- **Leaves line up:** all the leaves of a branch end on one vertical line, so their names start on a common edge. They get one x, taken at the branch's own depth, so no stagger and no perspective pushes one out of line. The line sits past the branch's label, but never so far right that the longest leaf name would leave the canvas.
+- Under 1100px the tree turns 90° and runs top to bottom. The branches sit in a row with their labels underneath, and the chosen branch's leaves sit in a row below them.
+
 ---
 
 ## 6. Motion
