@@ -147,7 +147,17 @@ Weights are only 300, 400 and 500. Keep headings at 400 except `.sec-head` and t
 ### Dark cards on stone (home [3]); the model for listings on a stone band
 - The panel is `--dark` with padding 30px 26px 28px and height `clamp(380px, calc(100vh - 330px), 460px)`.
 - From top to bottom: a 64px icon (inline SVG), then pushed to the bottom (`margin-top: auto`) the name, the meta in `--stone`, a 15px description and a "View venture →" link.
-- Hover or focus-within: the panel (`::before`) grows 7px outward (`inset: -7px`, .45s) so the text never moves, the icon scales 1.04, and the **pixel trail** appears.
+- Hover or focus-within: the panel (`::before`) grows 7px outward (`inset: -7px`, .45s) so the text never moves, the icon scales 1.04, and the **pixel trail** appears. The grow is the sign that the card links somewhere; cards that don't link use **Static info cards** instead.
+
+### Static info cards (`.vcard`, About [3] "Our values")
+Dark cards on stone, built for content you read in place: values, principles, beliefs, capabilities. Use them to make a short set of ideas feel visual when the card doesn't lead anywhere. If a card opens a page or reveals more, use the linked **Dark cards on stone** instead. The two must look different, so that a card that grows or lifts always means "this goes somewhere".
+
+- **When to use:** 3–4 items of the same kind (4 across, 2 under 1100px, 1 under 600px; gap 28px), each a title and one or two sentences, with nothing further to open or read.
+- **Panel:** `--dark` on a `--stone` band, padding 30px 26px 28px, height `clamp(380px, calc(100vh - 330px), 460px)`, square corners like everything else.
+- **Art:** a large line drawing in accent (1.25 stroke, `vector-effect: non-scaling-stroke`) fills the top of the card and runs off its top and side edges, where it is cut. Every card's art box gets the same height (`--art-h`, set by script from the most crowded card), so the shapes come out at the same scale. Each drawing has one filled accent square, the same size on every card, drawn as dot squares that twinkle slowly (ambient, paused under `prefers-reduced-motion`).
+- **Text:** the title is an h3 in display `clamp(24px, 2.2vw, 30px)/1.1`, 36px below the art. The body is 15px/1.42, 16px below the title. Text is `--paper`.
+- **Static by design:** no grow, no lift, no shadow, no scale and no link or arrow. The only response to the pointer is the **pixel trail**, clipped to the panel so no accent ever lands on the stone around it.
+- **Not interactive:** because nothing happens on click, the cards aren't focusable (no `tabindex`) and get no `:focus-visible` style. They read in order as a heading and paragraph.
 
 ### Photo cards on light (Ventures list)
 - Meta (sector) sits above in 13px `--mid`. The card is a grayscale photo (`filter: grayscale(1) contrast(1.02)`, scaled 1.035 at rest) under a **pixel wash** of `rgba(43,42,34,.72)` (.58 on touch devices) with the name centred in accent. A 14px `--mid` description sits below.

@@ -103,11 +103,9 @@
   .C .vcards { margin-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
   @media (max-width: 1100px) { .C .vcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .C .vcards { grid-template-columns: minmax(0, 1fr); } }
-  .C .vcard { position: relative; display: flex; flex-direction: column; height: clamp(380px, calc(100vh - 330px), 460px); padding: 30px 26px 28px; color: var(--paper); isolation: isolate; outline: none; }
-  .C .vcard::before { content: ""; position: absolute; inset: 0; background: var(--dark); z-index: -2; transition: inset .45s cubic-bezier(.2, .7, .2, 1); }
-  .C .vcard:hover::before, .C .vcard:focus-visible::before { inset: -7px; }
-  .C .vcard:focus-visible { outline: 2px solid var(--dark); outline-offset: 10px; }
-  .C .vcard .trail { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); z-index: -1; pointer-events: none; }
+  .C .vcard { position: relative; display: flex; flex-direction: column; height: clamp(380px, calc(100vh - 330px), 460px); padding: 30px 26px 28px; color: var(--paper); isolation: isolate; }
+  .C .vcard::before { content: ""; position: absolute; inset: 0; background: var(--dark); z-index: -2; }
+  .C .vcard .trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   /* large icon art filling the top of the card; some of it runs off the card's edges and is cut there */
   /* the art takes whatever height is left above the title (never overlapping it) and scales down to fit that space,
      so it is never cut at the bottom; it still runs off the card's top and side edges where the drawing does */
@@ -394,7 +392,7 @@ const dotSq = (art, ci) => art.replace(/<rect x="([-\d.]+)" y="([-\d.]+)" width=
 const R = {
   'bstep-c': BELIEFS.map((b, i, a) => `<li><span class="node"></span><span class="name">${pad2(i)}</span>${i < a.length - 1 ? '<span class="seg"><i></i></span>' : ''}</li>`).join(''),
   'bsr-c': BELIEFS.map(b => `<li>${b}</li>`).join(''),
-  'values-c': VALUES.map(([h, p], i) => `<div class="vcard" tabindex="0"><canvas class="trail" aria-hidden="true"></canvas><svg class="vart" viewBox="0 0 300 240" preserveAspectRatio="${i === 2 ? 'xMidYMin' : 'xMinYMin'} meet" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">${dotSq(VART[i], i)}</svg><h3>${h}</h3><p>${p}</p></div>`).join(''),
+  'values-c': VALUES.map(([h, p], i) => `<div class="vcard"><canvas class="trail" aria-hidden="true"></canvas><svg class="vart" viewBox="0 0 300 240" preserveAspectRatio="${i === 2 ? 'xMidYMin' : 'xMinYMin'} meet" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">${dotSq(VART[i], i)}</svg><h3>${h}</h3><p>${p}</p></div>`).join(''),
   'hsteps-c': MILES.map(([h], i) => `<li${i ? '' : ' class="on"'}><button type="button" data-i="${i}" ${i ? '' : 'aria-current="step"'}><span class="node"></span><span class="k">${pad2(i)} / 04</span><span class="name">${h}</span></button></li>`).join(''),
   'team-c': TEAM.map(t => `<li class="person"><a class="pcard" href="https://www.linkedin.com/" aria-label="${t.name}, ${t.title}: LinkedIn"><canvas class="face" aria-hidden="true"></canvas></a><h3>${t.name}</h3><p class="meta">${t.title}</p><p class="bio">${t.bio}</p></li>`).join('')
 };
