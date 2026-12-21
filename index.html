@@ -108,6 +108,9 @@
   .stepper button:focus-visible { outline-offset: 2px; }
   .stepper .node { width: 9px; height: 9px; flex: none; box-shadow: inset 0 0 0 1px currentColor; position: relative; z-index: 1; }
   .stepper li.on .node, .stepper li.done .node { background: var(--acc); box-shadow: none; }
+  /* the hand-off is scroll-driven: over the last stretch of a step the next node fills with the accent from the top
+     (a soft gradient front, --q 0→1), carrying on the segment line as it arrives, so it is already full when its step begins */
+  .stepper li.next .node { background: linear-gradient(to bottom, var(--acc) calc(var(--q, 0) * 200% - 100%), transparent calc(var(--q, 0) * 200%)); }
   .stepper .seg { position: absolute; left: 4px; top: 22px; width: 1px; height: 24px; }
   .stepper .seg::before { content: ""; position: absolute; inset: 0; background: var(--fg); opacity: .2; }
   .stepper .seg i { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--acc); }
@@ -565,7 +568,11 @@ function frame(now){
     stepEls[s].classList.add('on'); stepEls[s].setAttribute('aria-hidden', 'false');
     curStep = s;
   }
-  stepLis.forEach((li, i) => { li.classList.toggle('on', i === s); li.classList.toggle('done', i < s); });
+  const hq = s < 4 ? clamp01((raw - 0.65) / 0.35) : 0, tq = hq * hq * (3 - 2 * hq);   // hand-off over the last 35% of a step, eased
+  stepLis.forEach((li, i) => {
+    li.classList.toggle('on', i === s); li.classList.toggle('done', i < s); li.classList.toggle('next', i === s + 1);
+    li.style.setProperty('--q', i === s + 1 ? tq.toFixed(3) : 0);
+  });
   segFills.forEach((f, i) => { if (f) f.style.height = (i < s ? 100 : i === s ? raw * 100 : 0).toFixed(1) + '%'; });
   // colour: the field turns stone with the cubes; text and stepper go dark with it
   const bgT = ss(0.5, 0.86, gl), z = ss(0.6, 0.74, gl);

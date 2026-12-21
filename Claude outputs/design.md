@@ -172,7 +172,10 @@ Accent squares on a 14px grid. At most seven show at once, each fading out over 
 - Five rows, each 34px high. Each row is a 9×9 square node and a name in display 16px. A 1px segment line between nodes fills as you progress.
 - Opacity is .42 for future steps, .72 for done steps or on hover, and 1 for the active step.
 - **On dark:** the node is a 1px outline, and the active and done nodes fill with accent, as does the segment fill.
+  - **Hand-off (Home [2]):** over the last 35% of a step, eased with smoothstep, the next node (`li.next`) fills with accent from the top. The fill is a soft vertical gradient front (`linear-gradient(to bottom, acc q·200%−100%, transparent q·200%)`, with `--q` going from 0 to 1), carrying on the segment line as it arrives. The node is full by the time its step begins. The last step (Grow) never hands off.
 - **On light:** done nodes fill dark, the active node is accent with a 1px dark inset edge, and the segment fill is dark.
+  - **Hand-off (venture pages):** scrolling drives the change from accent to dark; it doesn't happen all at once when the class changes, because that reads as a flicker. Over the last 35% of a section, eased with smoothstep, the active node fills with dark from the top. The fill is a soft vertical gradient front (`linear-gradient(to bottom, dark p·200%−100%, accent p·200%)`, with `--p` going from 0 to 1), following the segment filling below it. At the same time the next node (`li.next`) fills in with accent from transparent (`--q` from 0 to 1). When the active step switches, both nodes already show their new colours. The last step never hands off. `spy()` sets `--p` and `--q` on each `li`.
+  - Nodes have no `background-color` transition. A transition there fades the plain fill in from transparent while the gradient drops away immediately, so the node flashes the light ground.
 - Under about 820px (home) or 1320px (venture page) it becomes a horizontal row, and only the active name shows. On a long page it's sticky at `calc(var(--head-top) + 2px)` and works as a scroll-spy.
 
 ### Numbered subsection (`.lsec`, venture page)
