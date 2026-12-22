@@ -166,6 +166,11 @@ Dark cards on stone, built for content you read in place: values, principles, be
 - On hover or focus, the wash is removed as 7px canvas pixels from the top down with a ragged edge (650ms). Each pixel's threshold is `(row/rows)*0.7 + random*0.3`. Leaving the card plays it back. At the same time the name fades out, the photo settles to scale 1 (.9s), and the card picks up the lift shadow (.55s, `cubic-bezier(.65,0,.25,1)`).
 - Focus: `outline: 2px solid var(--dark); outline-offset: 4px`.
 
+### Team portraits (About [5])
+- Each headshot card (`.pcard`, 4:5, `--dark`) shows the person as **scanlines** on a canvas, never a photo or a dot-matrix face, because pixel faces looked uncanny. The source is a 64×80 brightness map with the background removed.
+- Rules run every 7px across the card, cut into 4px segments. Each segment takes the *average* brightness around it (not a point sample, so features stay soft): thickness `1 + 3v` px (1–4px), colour `--paper` at opacity `.35 + .5v`, and nothing below `v < .06`. Snapped to device pixels, DPR capped at 2, redrawn on resize.
+- Static: hover or focus only adds the lift shadow. Name, title and bio sit below the card.
+
 ### Pixel trail (pointer)
 Accent squares on a 14px grid. At most seven show at once, each fading out over 0.6s. The newest is about 7px and each older one is smaller, down to about 4px. The trail sits on a canvas above the panel and under the text.
 

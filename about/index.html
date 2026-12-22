@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>About us | Clause</title>
-<meta name="claude:search" content="The About us page of the Clause venture studio site, in development. Warm off-white, stone and olive-black bands with a chartreuse accent and square corners: a large opening statement beside a dot-matrix pixel field with a faint decision tree running through it, a dark scene pinned while you scroll that steps through five core beliefs in large type, value cards with a pixel trail on hover, an origin story beside a line-drawn box whose sides pop apart and which turns to a new side for each milestone, a team grid of headshots drawn as dot-matrix pixel portraits, and a join-us call to action.">
+<meta name="claude:search" content="The About us page of the Clause venture studio site, in development. Warm off-white, stone and olive-black bands with a chartreuse accent and square corners: a large opening statement beside a dot-matrix pixel field with a faint decision tree running through it, a dark scene pinned while you scroll that steps through five core beliefs in large type, value cards with a pixel trail on hover, an origin story beside a line-drawn box whose sides pop apart and which turns to a new side for each milestone, a team grid of headshots drawn as scanline portraits, and a join-us call to action.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@
   /* team: pixel-wash cards on dark */
   .C .team .grid4 { margin-top: clamp(40px, 4vw, 56px); }
   .C .pcard { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--dark); isolation: isolate; box-shadow: 0 0 0 rgba(0,0,0,0); transition: box-shadow .55s cubic-bezier(.65, 0, .25, 1); --wash: rgba(20, 20, 15, .72); }
-  /* headshots: a pixel portrait drawn on a canvas (see the script); hover only lifts the card */
+  /* headshots: a scanline portrait drawn on a canvas (see the script); hover only lifts the card */
   .C .pcard .face { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .C .pcard:hover, .C .pcard:focus-visible { box-shadow: 0 22px 34px -14px rgba(0, 0, 0, .55), 0 8px 14px -8px rgba(0, 0, 0, .35); }
   .C .pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -622,9 +622,10 @@ function setM(i, dir){
 pn.forEach(b => b.addEventListener('click', () => setM(mi + +b.dataset.d, +b.dataset.d)));
 setM(0);
 
-/* ---------------- C: team headshots as pixel portraits ----------------
-   Each headshot is drawn as a grid of small light squares on the dark card, in the pixel size of the Home page's
-   "Research & Validate" step: brighter areas get bigger, brighter squares (about 1 to 4.6px on a 6px grid).
+/* ---------------- C: team headshots as scanline portraits ----------------
+   Each headshot is drawn as horizontal light rules on the dark card, one every 7px. A rule is cut into 4px segments,
+   each 1-4px thick and .35-.85 opacity by the average brightness around it, so the face never resolves into
+   features: abstract up close, a figure from a distance.
    Portraits are stored as a 64 x 80 brightness map (0-255, base64), with the background already removed.
    Only the first is a real (example) photo; the others are drawn from a generic placeholder figure. */
 const PGW = 64, PGH = 80;
@@ -650,18 +651,22 @@ function placeholderFace(seed){
   return a;
 }
 const portraits = TEAM.map((t, i) => i === 0 ? fromB64(FACE1) : placeholderFace(i));
-const PSTEP = 6;
+const SL_STEP = 7, SL_SEG = 4;
 function drawPortrait(cv, g){
   const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
   const dpr = Math.min(devicePixelRatio || 1, 2), cx = cv.getContext('2d');
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
-  const cols = Math.floor(w / PSTEP), rows = Math.floor(h / PSTEP), ox = (w - cols * PSTEP) / 2, oy = (h - rows * PSTEP) / 2;
-  const snap = v => Math.round(v * dpr) / dpr;
-  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-    const v = g[Math.min(PGH - 1, Math.floor((y + .5) / rows * PGH)) * PGW + Math.min(PGW - 1, Math.floor((x + .5) / cols * PGW))];
-    if (v < .03) continue;
-    const sz = 1 + 3.6 * v, x0 = snap(ox + (x + .5) * PSTEP - sz / 2), y0 = snap(oy + (y + .5) * PSTEP - sz / 2), x1 = snap(ox + (x + .5) * PSTEP + sz / 2), y1 = snap(oy + (y + .5) * PSTEP + sz / 2);
-    cx.fillStyle = `rgba(243, 242, 236, ${(.35 + .65 * v).toFixed(3)})`; cx.fillRect(x0, y0, Math.max(1 / dpr, x1 - x0), Math.max(1 / dpr, y1 - y0));
+  /* average brightness of the map over a card-space rectangle (softens features, unlike a point sample) */
+  const avg = (x0, y0, x1, y1) => {
+    const a = Math.max(0, Math.floor(x0 / w * PGW)), b = Math.min(PGW, Math.ceil(x1 / w * PGW)), c = Math.max(0, Math.floor(y0 / h * PGH)), d = Math.min(PGH, Math.ceil(y1 / h * PGH));
+    let s = 0, n = 0; for (let y = c; y < d; y++) for (let x = a; x < b; x++) { s += g[y * PGW + x]; n++; } return n ? s / n : 0;
+  };
+  const snap = v => Math.round(v * dpr) / dpr, rows = Math.floor(h / SL_STEP), oy = (h - rows * SL_STEP) / 2;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < w; x += SL_SEG) {
+    const Y = oy + y * SL_STEP, v = avg(x - 3, Y, x + SL_SEG + 3, Y + SL_STEP);
+    if (v < .06) continue;
+    const t = Math.max(1, Math.round(1 + 3 * v));
+    cx.fillStyle = `rgba(243, 242, 236, ${(.35 + .5 * v).toFixed(3)})`; cx.fillRect(snap(x), snap(Y + (SL_STEP - t) / 2), snap(SL_SEG), t);
   }
 }
 const faceCvs = [...main.querySelectorAll('.pcard .face')];
