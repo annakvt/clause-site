@@ -84,6 +84,7 @@ Urbanist (`--display`) is for headings, nav, labels, buttons, links and meta. He
 | Body | body | 15–16px / 1.38–1.42 | .012em | Paragraph block 460–640px wide; `p + p` margin 1.15em |
 | Description (under cards) | body | 14px / 1.62 | .012em | `--mid`, max-width 34em |
 | Meta (sector, status) | display or body | 13px / 1.3 | .012em | `--mid` on light, `--stone` on dark |
+| Form topic label (Contact [2]) | display 400 | 16px / 1.3 | .012em | `--stone`, after a 10×10 accent square with a 12px gap. It matches the fields and chips, not 13px meta |
 | Step counter `.k` ("01 / 05") | display 400 | 13px / 1 | .08em | opacity .55, tabular-nums |
 | Footer column label | body **500** | 12px / 1.2 | .08em | UPPERCASE, accent |
 | Scroll cue | display 400 | 13px / 1 | | `--mid` or `--stone`, with a bobbing chevron |
@@ -165,6 +166,11 @@ Dark cards on stone, built for content you read in place: values, principles, be
 - On hover or focus, the wash is removed as 7px canvas pixels from the top down with a ragged edge (650ms). Each pixel's threshold is `(row/rows)*0.7 + random*0.3`. Leaving the card plays it back. At the same time the name fades out, the photo settles to scale 1 (.9s), and the card picks up the lift shadow (.55s, `cubic-bezier(.65,0,.25,1)`).
 - Focus: `outline: 2px solid var(--dark); outline-offset: 4px`.
 
+### Team portraits (About [5])
+- Each headshot card (`.pcard`, 4:5, `--dark`) shows the person as **scanlines** on a canvas, never a photo or a dot-matrix face, because pixel faces looked uncanny. The source is a 64×80 brightness map with the background removed.
+- Rules run every 7px across the card, cut into 4px segments. Each segment takes the *average* brightness around it (not a point sample, so features stay soft): thickness `1 + 3v` px (1–4px), colour `--paper` at opacity `.35 + .5v`, and nothing below `v < .06`. Snapped to device pixels, DPR capped at 2, redrawn on resize.
+- Static: hover or focus only adds the lift shadow. Name, title and bio sit below the card.
+
 ### Pixel trail (pointer)
 Accent squares on a 14px grid. At most seven show at once, each fading out over 0.6s. The newest is about 7px and each older one is smaller, down to about 4px. The trail sits on a canvas above the panel and under the text.
 
@@ -172,7 +178,10 @@ Accent squares on a 14px grid. At most seven show at once, each fading out over 
 - Five rows, each 34px high. Each row is a 9×9 square node and a name in display 16px. A 1px segment line between nodes fills as you progress.
 - Opacity is .42 for future steps, .72 for done steps or on hover, and 1 for the active step.
 - **On dark:** the node is a 1px outline, and the active and done nodes fill with accent, as does the segment fill.
+  - **Hand-off (Home [2]):** over the last 35% of a step, eased with smoothstep, the next node (`li.next`) fills with accent from the top. The fill is a soft vertical gradient front (`linear-gradient(to bottom, acc q·200%−100%, transparent q·200%)`, with `--q` going from 0 to 1), carrying on the segment line as it arrives. The node is full by the time its step begins. The last step (Grow) never hands off.
 - **On light:** done nodes fill dark, the active node is accent with a 1px dark inset edge, and the segment fill is dark.
+  - **Hand-off (venture pages):** scrolling drives the change from accent to dark; it doesn't happen all at once when the class changes, because that reads as a flicker. Over the last 35% of a section, eased with smoothstep, the active node fills with dark from the top. The fill is a soft vertical gradient front (`linear-gradient(to bottom, dark p·200%−100%, accent p·200%)`, with `--p` going from 0 to 1), following the segment filling below it. At the same time the next node (`li.next`) fills in with accent from transparent (`--q` from 0 to 1). When the active step switches, both nodes already show their new colours. The last step never hands off. `spy()` sets `--p` and `--q` on each `li`.
+  - Nodes have no `background-color` transition. A transition there fades the plain fill in from transparent while the gradient drops away immediately, so the node flashes the light ground.
 - Under about 820px (home) or 1320px (venture page) it becomes a horizontal row, and only the active name shows. On a long page it's sticky at `calc(var(--head-top) + 2px)` and works as a scroll-spy.
 
 ### Numbered subsection (`.lsec`, venture page)
@@ -196,6 +205,11 @@ A counter `.k` ("01 / 05"), then an h2 at 26–34px, 18px below, then 17px body 
 ### Network labels (home [1])
 - A `--dark` box with a 1px accent outline and an 18px solid accent square flush on its left edge as the node. Text is mono 500 14px in `--light`.
 - Accent 1px lines join the labels. The labels drift slowly on a loop that pauses off-screen.
+
+### Route tree (Contact [2])
+- This is a decision tree on its side, drawn on a canvas on dark. An accent root square leads to four branch nodes, which are the route buttons (`.br`). The chosen branch is accent and opens its leaves, which are small `--light` squares with names. The other branches are `--mid` and fold in.
+- **Leaves line up:** all the leaves of a branch end on one vertical line, so their names start on a common edge. They get one x, taken at the branch's own depth, so no stagger and no perspective pushes one out of line. The line sits past the branch's label, but never so far right that the longest leaf name would leave the canvas.
+- Under 1100px the tree turns 90° and runs top to bottom. The branches sit in a row with their labels underneath, and the chosen branch's leaves sit in a row below them.
 
 ---
 

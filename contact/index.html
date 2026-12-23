@@ -61,8 +61,9 @@
   /* contact form on dark (shared with Opportunities [5]) */
   form.cf { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
   .cf .full { grid-column: 1 / -1; }
-  .cf .topic { display: flex; align-items: center; gap: 12px; color: var(--stone); }
-  .cf .topic::before { content: ""; width: 9px; height: 9px; background: var(--accent); }
+  /* the chosen route, sized with the fields and chips (16px) rather than as 13px meta; its square matches the tree's nodes */
+  .cf .topic { display: flex; align-items: center; gap: 12px; color: var(--stone); font-size: 16px; }
+  .cf .topic::before { content: ""; width: 10px; height: 10px; flex: none; background: var(--accent); }
   .cf input, .cf textarea { width: 100%; font: 400 16px/1.4 var(--body); letter-spacing: .012em; color: var(--paper); background: transparent; border: 0; border-bottom: 1px solid var(--mid); border-radius: 0; padding: 12px 0; outline: none; transition: border-color .2s; -webkit-appearance: none; appearance: none; }
   .cf textarea { min-height: 140px; resize: vertical; display: block; }
   .cf ::placeholder { color: var(--stone); opacity: 1; }
@@ -263,7 +264,7 @@ function drawOpen(t, k, still){
 
 /* [2] the same tree on its side: the chosen branch swings forward and lights up; the others recede and fold in */
 const YS = [-.56, -.19, .19, .56], ZS = [-.08, .1, -.04, .08];
-const T2 = R.map((o, k) => ({ y: YS[k], z: ZS[k], c: .55, f: 0, leaves: o.leaves.map((_, j, a) => ({ x: .96 + .04 * (j % 2), dy: (j - (a.length - 1) / 2) * .115, dz: ((j % 3) - 1) * .1 })) }));
+const T2 = R.map((o, k) => ({ y: YS[k], z: ZS[k], c: .55, f: 0, leaves: o.leaves.map((_, j, a) => ({ dy: (j - (a.length - 1) / 2) * .115, dz: ((j % 3) - 1) * .1 })) }));
 function drawRoute(t, k, still){
   const [x, W, H] = fit(cvR); if (W < 10) return;
   const narrow = W < 560, Sy = H / 1.7, Sx = Math.max(Math.min(Sy, W * .55), (W - (narrow ? 150 : 200)) / 1.06), ox = 14, cy = H / 2, psi = still ? 0 : .12 * Math.sin(t * .00028);
@@ -276,8 +277,11 @@ function drawRoute(t, k, still){
     x.strokeStyle = on ? '#F1FF57' : '#4F4B3E'; line(x, hub, pn);
     const bw = btns[i].offsetWidth, longest = Math.max(...R[i].leaves.map(n => x.measureText(n).width));
     const lxMin = Math.min(.36 + (bw + 40) / Sx, (W - longest - 34 - ox) / Sx - .04);   // past the branch label, yet the leaf names stay inside the canvas
+    // a branch's leaves all end on one vertical line: one x for all of them, taken at the branch's own depth, so
+    // neither a stagger nor their spread in depth (perspective) pushes one out of line
+    const ux = .36 + (Math.max(.98, lxMin) - .36) * (1 - b.c), qx = P(ux, b.y, zf)[0];
     b.leaves.forEach((l, j) => {
-      const lx = Math.max(l.x, lxMin + .04 * (j % 2)), q = P(.36 + (lx - .36) * (1 - b.c), b.y + l.dy * (1 - b.c), zf + l.dz * (1 - b.c));
+      const q = P(ux, b.y + l.dy * (1 - b.c), zf + l.dz * (1 - b.c)); q[0] = qx;
       x.strokeStyle = on ? 'rgba(241,255,87,.55)' : 'rgba(79,75,62,.9)'; line(x, pn, q);
       if (on) { x.fillStyle = '#F3F2EC'; x.fillRect(Math.round(q[0]) - 3, Math.round(q[1]) - 3, 6, 6); x.fillStyle = `rgba(243,242,236,${(.35 + .65 * b.f).toFixed(3)})`; x.fillText(R[i].leaves[j], q[0] + 12, q[1] + 4.5); }
       else { x.fillStyle = '#4F4B3E'; x.fillRect(Math.round(q[0]) - 2, Math.round(q[1]) - 2, 4, 4); }
