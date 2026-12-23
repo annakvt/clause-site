@@ -24,7 +24,7 @@ python3 -m http.server 8000   # then open http://localhost:8000/ and /ventures/,
 
 Shared pieces live at the root; everything page-specific stays inline in the page.
 
-- `styles.css`: tokens (`:root`), resets, header/`#navmask` CSS and footer CSS. Each page links it (`styles.css` on Home, `../styles.css` elsewhere) before its own `<style>` blocks. The page sets its own `html`/`body` ground colour and any small overrides that keep its original look, such as About's header bottom padding.
+- `styles.css`: tokens (`:root`), resets, header/`#navmask` CSS and footer CSS. Each page links it (`styles.css` on Home, `../styles.css` elsewhere) before its own `<style>` blocks. The page sets its own `html`/`body` ground colour and any small overrides, such as Contact and Opportunities starting `#navmask` light.
 - `components.js`: the header (with the single copy of the logo SVG) and the footer.
   - Each page has `<body data-page="home|ventures|about|opportunities|contact">`, then `<script src="components.js" data-part="header">` at the top of `<body>` and `data-part="footer"` where the footer goes.
   - It's a synchronous classic script that writes its markup in place of the tag. This keeps the header and footer in the DOM before the page's own scripts query `header`, `#navmask` or `#fcube`. Don't make it `defer` or `async`, and don't make it a module.
